@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activate | Flipperz</title>
+<meta name="description" content="Activate your Flipper, choose your tier, and split your hourly earnings across up to three stocks.">
+<meta property="og:title" content="Activate | Flipperz">
+<meta property="og:description" content="Activate your Flipper, choose your tier, and split your hourly earnings across up to three stocks.">
+<meta property="og:image" content="https://flipperz.cards/img/social_card.png">
+<meta property="og:url" content="https://flipperz.cards/activate.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://flipperz.cards/img/social_card.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=82">
+<style>
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:40px}
+.ladder .rung{display:flex;align-items:center;gap:18px;padding:16px 20px;margin-bottom:12px}
+.ladder .t{font-family:var(--mono);font-weight:800;color:var(--accent-hi);min-width:52px}
+.ladder .mid{flex:1}
+.ladder .mid h3{font-size:15.5px;font-family:var(--mono)}
+.ladder .mid p{color:var(--muted);font-size:13.5px}
+.ladder .cost{font-family:var(--mono);font-size:13.5px;color:var(--muted);text-align:right}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.pickgroup{margin-bottom:6px}
+.pickhead{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px 2px;padding-left:10px;border-left:3px solid var(--accent)}
+.pick .logo,.pick .badge{width:30px;height:30px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:800;font-size:14px;background:#3a3f4a;color:#e8ecf2}
+.pick{padding:16px;text-align:center;cursor:pointer;user-select:none}
+.pick .sym{font-family:var(--mono);font-weight:800;font-size:16px}
+.pick .sub{color:var(--muted);font-size:12.5px;margin-top:4px;font-family:var(--mono)}
+.pick.on{border-color:var(--accent);box-shadow:5px 5px 0 rgba(43,160,92,.3)}
+.pick.on .sub{color:var(--accent-hi)}
+.alloc{padding:22px}
+.splitbar{display:flex;height:52px;border:2px solid var(--line);background:var(--panel2);user-select:none;touch-action:none}
+.seg{display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:800;font-size:13.5px;color:#0e1116;overflow:hidden;white-space:nowrap}
+.handle{width:10px;cursor:ew-resize;background:var(--gold);border-left:2px solid #0e1116;border-right:2px solid #0e1116;flex:none}
+.presets{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.chip{font-family:var(--mono);font-size:12.5px;font-weight:700;padding:7px 13px;border:2px solid var(--line);background:var(--panel2);color:var(--muted);cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.legend{margin-top:16px}
+.legrow{display:flex;align-items:center;gap:12px;padding:7px 0;font-family:var(--mono);font-size:14px}
+.legrow .swatch{width:14px;height:14px;flex:none}
+.legrow .sym{font-weight:800;min-width:70px}
+.legrow .pct{min-width:52px;font-weight:800}
+.stepbtn{font-family:var(--mono);font-weight:800;width:30px;height:26px;border:2px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font-size:14px;line-height:1}
+.stepbtn:hover{border-color:var(--accent)}
+.hint{color:var(--muted);font-size:13.5px;margin-top:14px}
+.tiercard{cursor:pointer}
+.tiercard.sel{border-color:var(--accent);box-shadow:6px 6px 0 rgba(43,160,92,.28)}
+.tiercard.sel .mult{color:var(--accent-hi)}
+@media(max-width:700px){.trio{grid-template-columns:1fr}.picks{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <nav class="pill">
+    <a class="logo" href="index.html">FLIPP<b>ERZ</b></a>
+    <a class="link" href="index.html">Home</a>
+    <a class="link active" href="activate.html">Activate</a>
+    <a class="link" href="fuse.html">Fuse</a>
+    <a class="link" href="gacha.html">Gacha</a>
+    <a class="link" href="leverage.html">Leverage</a>
+    <a class="link" href="dashboard.html">My Deck</a>
+    <a class="link" href="docs.html">Docs</a>
+    <button class="connect">Connect wallet</button>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <div class="pagehead">
+    <div class="kicker">WAKE YOUR FLIPPER</div>
+    <h1>Activate</h1>
+    <p class="sub">Choose your tier, pick your stocks, split your earnings.</p>
+    <div class="chiprow">
+      <span class="chip">$FLIP burned <b data-stack-burned>0</b></span>
+      <span class="chip">wallet <b data-wallet-addr>not connected</b></span>
+      <span class="chip" data-round></span>
+    </div>
+  </div>
+
+  <section style="padding-top:10px">
+    <h2 class="sec-title" style="text-transform:uppercase">Step 1. Pick your tier</h2>
+    <p class="sec-sub">Tap a tier. Paid in $FLIP and burned for good. Upgrades cost the difference. The tier stays with the NFT forever, even when sold.</p>
+    <div class="tierrow">
+      <div class="tiercard" data-tier="1x" data-tieridx="0" data-name="ACTIVE" data-burn="25,000"><div class="mult">1x</div><div class="nm">ACTIVE</div><div class="cost">burn 25,000</div></div>
+      <div class="tiercard" data-tier="1.4x" data-tieridx="1" data-name="TIER TWO" data-burn="75,000"><div class="mult">1.4x</div><div class="nm">TIER TWO</div><div class="cost">75,000 burned</div></div>
+      <div class="tiercard" data-tier="1.9x" data-tieridx="2" data-name="TIER THREE" data-burn="150,000"><div class="mult">1.9x</div><div class="nm">TIER THREE</div><div class="cost">150,000 burned</div></div>
+      <div class="tiercard" data-tier="2.5x" data-tieridx="3" data-name="TIER FOUR" data-burn="300,000"><div class="mult">2.5x</div><div class="nm">TIER FOUR</div><div class="cost">300,000 burned</div></div>
+      <div class="tiercard top" data-tier="3.5x" data-tieridx="4" data-name="TOP TIER" data-burn="850,000"><div class="mult">3.5x</div><div class="nm">TOP TIER</div><div class="cost">850,000 burned</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title" style="font-size:22px">Step 2. Pick your stocks</h2>
+    <p class="sec-sub" id="pickIntro">Eleven tokenized stocks, gold, oil and the S&amp;P 500, plus USDG, and the Pons ecosystem: PONS, $FLIP, HMM and YOLO. Pick up to three and split your hourly earnings between them. Your split decides what you collect, not how much. Try it below.</p>
+
+    <div id="picks">
+    <div class="pickgroup">
+    <div class="pickhead">Stocks</div>
+    <div class="picks">
+      <div class="pick vox" data-sym="AAPLx"><img class="logo" src="img/logos/AAPL.png" alt="" onerror="this.outerHTML='<div class=badge>A</div>'"><div class="sym">AAPLx</div><div class="sub">Apple</div></div>
+      <div class="pick vox" data-sym="MSFTx"><img class="logo" src="img/logos/MSFT.png" alt="" onerror="this.outerHTML='<div class=badge>M</div>'"><div class="sym">MSFTx</div><div class="sub">Microsoft</div></div>
+      <div class="pick vox" data-sym="NVDAx"><img class="logo" src="img/logos/NVDA.png" alt="" onerror="this.outerHTML='<div class=badge>N</div>'"><div class="sym">NVDAx</div><div class="sub">Nvidia</div></div>
+      <div class="pick vox" data-sym="AMZNx"><img class="logo" src="img/logos/AMZN.png" alt="" onerror="this.outerHTML='<div class=badge>A</div>'"><div class="sym">AMZNx</div><div class="sub">Amazon</div></div>
+      <div class="pick vox" data-sym="GOOGLx"><img class="logo" src="img/logos/GOOGL.png" alt="" onerror="this.outerHTML='<div class=badge>G</div>'"><div class="sym">GOOGLx</div><div class="sub">Alphabet</div></div>
+      <div class="pick vox" data-sym="METAx"><img class="logo" src="img/logos/META.png" alt="" onerror="this.outerHTML='<div class=badge>M</div>'"><div class="sym">METAx</div><div class="sub">Meta</div></div>
+      <div class="pick vox" data-sym="TSLAx"><img class="logo" src="img/logos/TSLA.png" alt="" onerror="this.outerHTML='<div class=badge>T</div>'"><div class="sym">TSLAx</div><div class="sub">Tesla</div></div>
+      <div class="pick vox" data-sym="PLTRx"><img class="logo" src="img/logos/PLTR.png" alt="" onerror="this.outerHTML='<div class=badge>P</div>'"><div class="sym">PLTRx</div><div class="sub">Palantir</div></div>
+      <div class="pick vox" data-sym="AMDx"><img class="logo" src="img/logos/AMD.png" alt="" onerror="this.outerHTML='<div class=badge>A</div>'"><div class="sym">AMDx</div><div class="sub">AMD</div></div>
+      <div class="pick vox" data-sym="GMEx"><img class="logo" src="img/logos/GME.png" alt="" onerror="this.outerHTML='<div class=badge>G</div>'"><div class="sym">GMEx</div><div class="sub">GameStop</div></div>
+      <div class="pick vox" data-sym="SPCXx"><img class="logo" src="img/logos/SPCX.png" alt="" onerror="this.outerHTML='<div class=badge>SX</div>'"><div class="sym">SPCXx</div><div class="sub">SpaceX</div></div>
+      <div class="pick vox" data-sym="USDG"><img class="logo" src="img/logos/USDG.png" alt="" onerror="this.outerHTML='<div class=badge>$</div>'"><div class="sym">USDG</div><div class="sub">Stable dollar</div></div>
+    </div>
+    </div>
+    <div class="pickgroup">
+    <div class="pickhead">Commodities and index</div>
+    <div class="picks">
+      <div class="pick vox" data-sym="GLD"><img class="logo" src="img/logos/GLD.png" alt="" onerror="this.outerHTML='<div class=badge>Au</div>'"><div class="sym">GLD</div><div class="sub">Gold</div></div>
+      <div class="pick vox" data-sym="USO"><img class="logo" src="img/logos/USO.png" alt="" onerror="this.outerHTML='<div class=badge>O</div>'"><div class="sym">USO</div><div class="sub">Oil</div></div>
+      <div class="pick vox" data-sym="SPY"><img class="logo" src="img/logos/SPY.png" alt="" onerror="this.outerHTML='<div class=badge>S</div>'"><div class="sym">SPY</div><div class="sub">S&amp;P 500</div></div>
+    </div>
+    </div>
+    <div class="pickgroup">
+    <div class="pickhead">Pons ecosystem</div>
+    <div class="picks">
+      <div class="pick vox" data-sym="PONS"><img class="logo" src="img/logos/PONS.png" alt="" onerror="this.outerHTML='<div class=badge>P</div>'"><div class="sym">PONS</div><div class="sub">Pons launchpad</div></div>
+      <!-- On the third engine $FLIP, HMM and YOLO are real assets, bought
+           straight into the vault like a stock. On the engine before it $FLIP
+           was not (its pool is V4), so that tile earned USDG and had the
+           converter swap it; the script below keeps that behaviour only while
+           the engine has no STACK asset, and hides HMM / YOLO if the engine
+           does not list them yet. Logos: img/logos/<SYMBOL>.png, badge if missing. -->
+      <div class="pick vox" data-sym="STACK"><img class="logo" src="img/logos/STACK.png" alt="" onerror="this.outerHTML='<div class=badge>S</div>'"><div class="sym">$FLIP</div><div class="sub">Flipperz token</div></div>
+      <div class="pick vox" data-sym="HMM"><img class="logo" src="img/logos/HMM.png" alt="" onerror="this.outerHTML='<div class=badge>H</div>'"><div class="sym">HMM</div><div class="sub">Thinking Cat</div></div>
+      <div class="pick vox" data-sym="YOLO"><img class="logo" src="img/logos/YOLO.png" alt="" onerror="this.outerHTML='<div class=badge>Y</div>'"><div class="sym">YOLO</div><div class="sub">YOLO</div></div>
+    </div>
+    </div>
+    </div>
+
+    <div class="alloc vox" id="alloc" hidden>
+      <div class="splitbar" id="bar" aria-label="Earnings split"></div>
+      <div class="presets" id="presets"></div>
+      <div class="legend" id="legend"></div>
+      <p class="hint">Drag the gold seams, tap a preset, or use the plus and minus buttons.</p>
+    </div>
+    <p class="hint" id="allocHint">Select one, two, or three assets above to build your split.</p>
+    <div id="splitSaveWrap" hidden style="margin-top:14px">
+      <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer">
+        <input type="checkbox" id="splitAll" style="width:16px;height:16px;accent-color:var(--accent)">
+        <span class="hint" style="margin:0">Apply to every Flipper in this wallet</span>
+      </label>
+      <button class="btn" id="saveSplitBtn" type="button">Save this split on chain</button>
+      <p class="hint" id="splitMsg" style="margin-top:8px">Until you save, your Flipper buys the default: 100% USDG.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="alloc vox">
+      <h2 class="sec-title" style="font-size:22px">Step 3. Activate</h2>
+      <p class="hint" id="setupline" style="margin-top:6px">Pick a tier and up to three assets above.</p>
+      <div id="mystackers" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"></div>
+      <button class="btn" id="actbtn" style="margin-top:16px">Connect wallet to activate</button>
+      <p class="hint" id="actnote">Activating burns 25,000 $FLIP for good and starts your Flipper earning at the next hourly round.</p>
+    </div>
+  </section>
+
+  <section id="reforgeSec" hidden>
+    <div class="alloc vox" style="border-color:var(--gold,#d8a33a)">
+      <h2 class="sec-title" style="font-size:22px">Step 4. Reforge the absorbed parts</h2>
+      <p class="hint" style="margin-top:6px">A fused Flipper keeps its own tier ladder above. The Flipperz it absorbed
+        were frozen at whatever tier they had when they went in. Reforge is the ladder for those: burn $FLIP,
+        the absorbed parts rise, capped at what Top Tier on every part would have given.</p>
+      <div id="rfState" style="font-family:var(--mono);font-weight:800;font-size:13.5px;margin:12px 0 10px;color:var(--muted)">
+        pick a fused, active Flipper above</div>
+      <div id="rfRungs" style="display:flex;gap:10px;flex-wrap:wrap"></div>
+      <button class="btn" id="rfBtn" style="margin-top:14px" hidden>Reforge</button>
+      <p class="hint" id="rfMsg" style="margin:10px 0 0"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="notice">
+      <b>The rule that keeps it fair.</b> Your split never changes how much you earn. Two Flipperz at the same tier are credited the same value whatever they picked. The split only decides which stocks land in your wallet.
+    </div>
+    <div class="notice" style="border-left-color:var(--gold)">
+      <b>Where it goes.</b> By default your earnings build up inside the Flipper itself rather than landing in your wallet. They stay there until you take them out, which is free, and if you sell the Flipper they go with it. You can switch any Flipper to pay straight to your wallet instead, on the <a href="dashboard.html">My Deck</a> page.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbar">
+      <div class="fbrand">
+        <a class="fmark" href="index.html">FLIPP<b>ERZ</b></a>
+        <p class="ftag">Earning every hour on Robinhood Chain. Only ever shrinking.</p>
+      </div>
+      <nav class="fnav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="https://opensea.io/collection/flipperz" target="_blank" rel="noopener">Buy</a>
+        <a href="fuse.html">Fuse</a>
+        <a href="leverage.html">Leverage</a>
+        <a href="dashboard.html">My Deck</a>
+        <a href="docs.html">Docs</a>
+        <span class="sep"></span>
+        <a class="ext" href="https://x.com/flipperzcards">X</a>
+        <a class="ext" href="https://discord.gg/ZsMeAP9VU">DISCORD</a>
+        <a class="ext" href="https://opensea.io/collection/flipperz">OPENSEA</a>
+        <a class="ext" href="https://robinhoodchain.blockscout.com/address/0x8C646c7D3f9Af3afd6cDccd3dc00A01Bf2d1298d">CONTRACT</a>
+      </nav>
+    </div>
+    <div class="frule"></div>
+    <div class="ffine">
+      <p class="fnote">Only trust contract addresses listed on <a href="docs.html#contracts">this site</a>. We will never message you first, and we will never ask you to sign anything on another site.</p>
+      <p class="disc">
+      <b>Disclaimer.</b> Flipperz is an experimental NFT project on Robinhood Chain. Nothing on this site is financial, investment, or legal advice. $FLIP and tokenized stocks are volatile digital assets that can lose value, including to zero; tokenized stocks are not shares and confer no shareholder rights. Earnings depend entirely on trading activity and are not guaranteed, promised, or fixed. Smart contracts carry risk of bugs and exploits. Interact only with the contract addresses listed on this site. Digital assets may be restricted in your jurisdiction; you are responsible for your own tax and legal obligations. Never share your seed phrase. The team will never message you first. Participate only with funds you can afford to lose.
+      </p>
+    </div>
+    <div class="copyline">© <span data-year></span> Flipperz · Not affiliated with Robinhood Markets, Inc. or any listed company. All stock names belong to their respective owners.</div>
+  </div>
+</footer>
+
+<script src="assets/contracts.js?v=140"></script>
+<script src="assets/wallet.js?v=100"></script>
+<script src="assets/app.js?v=100"></script>
+
+
+<script>
+(function () {
+  var COLORS = ['#3dd67e', '#a883e0', '#4cc0d8'];
+  var STEP = 5, MIN = 5;
+  var sel = [];
+  var picks = document.getElementById('picks');
+  var alloc = document.getElementById('alloc');
+  var bar = document.getElementById('bar');
+  var legend = document.getElementById('legend');
+  var presetsEl = document.getElementById('presets');
+  var hint = document.getElementById('allocHint');
+
+  function evenSplit() {
+    var base = Math.round(100 / sel.length / STEP) * STEP;
+    sel.forEach(function (s) { s.pct = base; });
+    sel[0].pct = 100 - base * (sel.length - 1);
+  }
+  function setSplit(parts) {
+    sel.forEach(function (s, i) { s.pct = parts[i]; });
+    paint();
+  }
+  function presets() {
+    presetsEl.innerHTML = '';
+    var opts = sel.length === 1 ? [] :
+      sel.length === 2 ? [['Even', [50, 50]], ['70 / 30', [70, 30]], ['80 / 20', [80, 20]]] :
+      [['Even', [34, 33, 33]], ['50 / 30 / 20', [50, 30, 20]], ['60 / 20 / 20', [60, 20, 20]]];
+    opts.forEach(function (o) {
+      var b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = o[0];
+      b.addEventListener('click', function () { setSplit(o[1]); });
+      presetsEl.appendChild(b);
+    });
+  }
+  function publishSplit() {
+    // the save handler lives in its own script block and cannot see `sel`
+    window.__stackersSplit = sel.map(function (s) { return { sym: s.sym, pct: s.pct }; });
+  }
+
+  function paint() {
+    publishSplit();
+    bar.innerHTML = '';
+    sel.forEach(function (s, i) {
+      var seg = document.createElement('div');
+      seg.className = 'seg';
+      seg.style.background = COLORS[i];
+      seg.style.width = s.pct + '%';
+      seg.textContent = s.sym + ' ' + s.pct + '%';
+      bar.appendChild(seg);
+      if (i < sel.length - 1) {
+        var h = document.createElement('div');
+        h.className = 'handle';
+        h.setAttribute('data-i', i);
+        bar.appendChild(h);
+      }
+    });
+    legend.innerHTML = '';
+    sel.forEach(function (s, i) {
+      var r = document.createElement('div');
+      r.className = 'legrow';
+      r.innerHTML = '<span class="swatch" style="background:' + COLORS[i] + '"></span>' +
+        '<span class="sym">' + s.sym + '</span><span class="pct">' + s.pct + '%</span>' +
+        '<button class="stepbtn" data-d="-1" data-i="' + i + '">\u2212</button>' +
+        '<button class="stepbtn" data-d="1" data-i="' + i + '">+</button>';
+      legend.appendChild(r);
+    });
+  }
+  legend.addEventListener('click', function (e) {
+    var b = e.target.closest('.stepbtn');
+    if (!b || sel.length < 2) return;
+    var i = +b.getAttribute('data-i');
+    var d = +b.getAttribute('data-d') * STEP;
+    var j = (i + 1) % sel.length;
+    if (sel[i].pct + d < MIN || sel[j].pct - d < MIN) return;
+    sel[i].pct += d;
+    sel[j].pct -= d;
+    paint();
+  });
+  var drag = null;
+  bar.addEventListener('pointerdown', function (e) {
+    var h = e.target.closest('.handle');
+    if (!h) return;
+    var i = +h.getAttribute('data-i');
+    drag = { i: i, x: e.clientX, a: sel[i].pct, b: sel[i + 1].pct };
+    bar.setPointerCapture(e.pointerId);
+  });
+  bar.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var w = bar.getBoundingClientRect().width;
+    var dp = Math.round(((e.clientX - drag.x) / w) * 100 / STEP) * STEP;
+    var total = drag.a + drag.b;
+    var na = Math.max(MIN, Math.min(drag.a + dp, total - MIN));
+    if (na !== sel[drag.i].pct) {
+      sel[drag.i].pct = na;
+      sel[drag.i + 1].pct = total - na;
+      paint();
+    }
+  });
+  bar.addEventListener('pointerup', function () { drag = null; });
+
+  picks.addEventListener('click', function (e) {
+    var card = e.target.closest('.pick');
+    if (!card) return;
+    var sym = card.getAttribute('data-sym');
+    var i = sel.findIndex(function (x) { return x.sym === sym; });
+    if (i >= 0) {
+      sel.splice(i, 1);
+      card.classList.remove('on');
+    } else {
+      // $FLIP takes the whole split, on its own.
+      //
+      // A share of it is what caused the confusion this tile exists to end:
+      // one holder set 30% USDG, turned conversion on, and could not see why
+      // most of his earnings arrived as PONS and SPCX. Picking $FLIP now means
+      // all of it, so the tile means what people read it as.
+      var clearAll = function () {
+        sel.length = 0;
+        document.querySelectorAll('.pick.on').forEach(function (c) {
+          c.classList.remove('on');
+        });
+      };
+      // That rule belongs to the converter era. On the third engine $FLIP is
+      // bought like any other asset and can sit in a split like any other.
+      if (!window.__stackIsAsset) {
+        if (sym === 'STACK') {
+          clearAll();
+        } else if (sel.some(function (x) { return x.sym === 'STACK'; })) {
+          clearAll();
+        }
+      }
+      if (sel.length >= 3) return;
+      sel.push({ sym: sym, pct: 0 });
+      card.classList.add('on');
+    }
+    alloc.hidden = sel.length === 0;
+    hint.hidden = sel.length > 0;
+    if (sel.length) { evenSplit(); presets(); paint(); }
+  });
+})();
+</script>
+<script>
+(function () {
+  var tiers = document.querySelectorAll('[data-tier]');
+  var line = document.getElementById('setupline');
+  var btn = document.getElementById('actbtn');
+  var tier = null;
+  tiers.forEach(function (r) {
+    r.addEventListener('click', function () {
+      tiers.forEach(function (x) { x.classList.remove('sel'); });
+      r.classList.add('sel');
+      tier = { t: r.getAttribute('data-tier'), n: r.getAttribute('data-name'), b: r.getAttribute('data-burn'), idx: Number(r.getAttribute('data-tieridx')) };
+      paintSetup();
+      // the button reads the tier too: picking one after the Flipper used to
+      // leave it saying 'pick a higher tier' until something else repainted it
+      if (typeof paintBtn === 'function' && window.stackersWallet) paintBtn(window.stackersWallet.get());
+    });
+  });
+  // the burn a ladder row asks for, as wei, and the name of the tier a burn
+  // has reached, both read off the ladder itself so they cannot drift from it
+  function burnOf(t) {
+    return BigInt(String(t.b || '0').replace(/[^0-9]/g, '') || '0') * 1000000000000000000n;
+  }
+  function tierNameFor(burnWei) {
+    var name = 'ACTIVE', mult = '1x';
+    tiers.forEach(function (r) {
+      var b = BigInt(String(r.getAttribute('data-burn') || '0').replace(/[^0-9]/g, '') || '0') * 1000000000000000000n;
+      if (b > 0n && b <= burnWei) { name = r.getAttribute('data-name'); mult = r.getAttribute('data-tier'); }
+    });
+    return name + ' ' + mult;
+  }
+  // the multiplier a Flipper would show at a tier: the contract's weightOf,
+  // recomputed. Own tier weight, plus what it absorbed, times 1.2 or 1.3 for
+  // a two or three part fuse. Absorbed weight is backed out of the current
+  // figure, so no extra read is needed.
+  function multAfter(t, tier) {
+    if (!t || !t.weight) return null;
+    var bonus = t.parts === 3 ? 1.3 : (t.parts === 2 ? 1.2 : 1);
+    var ownNow = 100;
+    tiers.forEach(function (r) {
+      var b = BigInt(String(r.getAttribute('data-burn') || '0').replace(/[^0-9]/g, '') || '0') * 1000000000000000000n;
+      if (b > 0n && b <= BigInt(t.tierBurned || 0)) ownNow = Math.round(parseFloat(r.getAttribute('data-tier')) * 100);
+    });
+    var absorbed = Math.round(t.weight / bonus) - ownNow;
+    var ownAfter = Math.round(parseFloat(tier.t) * 100);
+    return (Math.round((ownAfter + Math.max(0, absorbed)) * bonus) / 100).toFixed(2).replace(/\.?0+$/, '');
+  }
+  function picksNow() {
+    return Array.prototype.map.call(document.querySelectorAll('.pick.on .sym'), function (s) { return s.textContent; });
+  }
+  window.addEventListener('click', function () { setTimeout(paintSetup, 0); });
+  function paintSetup() {
+    var p = picksNow();
+    if (!tier && !p.length) { line.textContent = 'Pick a tier and up to three assets above.'; return; }
+    var a = tier ? tier.t + ' ' + tier.n + ', burn ' + tier.b + ' $FLIP' : 'no tier picked yet';
+    // for a Flipper already earning, say what the upgrade actually costs: the
+    // difference from what it has burned for its own tier
+    var pickT = (typeof mine !== 'undefined' ? mine : []).filter(function (t) { return t.id === chosen; })[0];
+    if (tier && pickT && pickT.active && pickT.tierBurned) {
+      var own = BigInt(pickT.tierBurned);
+      var want = BigInt(String(tier.b).replace(/[^0-9]/g, '')) * 1000000000000000000n;
+      if (want > own) {
+        a = tier.t + ' ' + tier.n + ', ' + Number((want - own) / 1000000000000000000n).toLocaleString()
+          + ' $FLIP to upgrade #' + chosen + ' (the difference from its own tier)';
+      }
+    }
+    var b = p.length ? 'earning ' + p.join(' / ') : 'no assets picked yet';
+    line.textContent = a + ' \u00b7 ' + b;
+  }
+  // ---------------- real activation ----------------
+  var C = window.stackersContracts;
+  var mine = [];          // [{id, active, weight}]
+  var chosen = null;      // the token the buttons act on (the first pick)
+  var picked = [];        // every token tapped, so several can wake at once
+  var phase = 'idle';     // idle -> approve -> activate -> done
+  var note = document.getElementById('actnote');
+
+  function say(t) { note.textContent = t; }
+  // Every step here is a transaction, and a transaction needs a little ETH on
+  // Robinhood Chain for gas. A wallet with none gets the approve prompt again
+  // and again (the approval never lands, so the allowance never changes) and
+  // reads that as the site being broken. Say it once, plainly, before asking.
+  var GAS_MIN = 200000000000000n;   // 0.0002 ETH: a few transactions' worth
+  async function hasGas(addr) {
+    try {
+      var bal = await C.ethBalance(addr);
+      if (bal !== null && bal !== undefined && BigInt(bal) < GAS_MIN) {
+        say('This wallet has no ETH on Robinhood Chain to pay gas. Every step (approve, activate, tier) '
+            + 'is a transaction and needs a tiny bit of ETH, about 0.001 is plenty. Send some to this '
+            + 'wallet on Robinhood Chain, then press again.');
+        return false;
+      }
+    } catch (e) { /* a failed read must not block a holder with gas */ }
+    return true;
+  }
+
+  /// say(), with a link to buy $FLIP after it.
+  ///
+  /// Built as nodes rather than as an HTML string: the text passed in here
+  /// carries balances and token ids, and none of it should ever be able to
+  /// become markup.
+  function sayBuy(t) {
+    note.textContent = t + ' ';
+    var a = document.createElement('a');
+    a.href = 'https://www.ponsfamily.com/launchpad/'
+      + '0x1d5aAD3c0D6066078eA60F384a2492a550dB30b0';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'Buy $FLIP on Pons';
+    note.appendChild(a);
+  }
+
+  function paintMine() {
+    var wrap = document.getElementById('mystackers');
+    if (!mine.length) { wrap.innerHTML = ''; return; }
+    wrap.innerHTML = mine.map(function (t) {
+      var on = picked.indexOf(t.id) >= 0;
+      // an active Flipper can still burn its way up a tier, so it stays pickable
+      // Show the tier on a sleeping Flipper too. It keeps whatever was burned
+      // into it, so 'asleep' on its own hid the thing a buyer paid extra for.
+      var label = t.active
+        ? (t.weight ? (t.weight / 100) + 'x active' : 'active')
+        : (t.weight && t.weight > 100 ? 'asleep at ' + (t.weight / 100) + 'x' : 'asleep');
+      return '<button type="button" class="pick vox' + (on ? ' on' : '') + '" data-id="' + t.id + '">' +
+        '<div class="sym">#' + t.id + '</div>' +
+        '<div class="sub">' + label + '</div></button>';
+    }).join('');
+  }
+
+  document.getElementById('mystackers').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-id]');
+    if (!b) return;
+    var id = +b.getAttribute('data-id');
+    var t = mine.filter(function (x) { return x.id === id; })[0];
+    if (!t) return;
+    var at = picked.indexOf(id);
+    if (at >= 0) picked.splice(at, 1); else picked.push(id);
+    // the tier and split controls act on one Flipper: the first one tapped
+    chosen = picked.length ? picked[0] : null;
+    window.__stackersChosen = chosen;
+    paintMine();
+    paintBtn(window.stackersWallet.get());
+    paintReforge();
+  });
+
+  var minesLoaded = false;
+  var loadSeq = 0;              // only the newest load may paint
+
+  async function loadMine(addr) {
+    var seq = ++loadSeq;
+    minesLoaded = false;
+    say('Finding your Flipperz...');
+    try {
+      var ids = await C.tokensOf(addr);
+      if (seq !== loadSeq) return;          // a newer load started; drop this one
+      // read every token at once. One round trip each, in parallel, instead of
+      // a queue of them: a wallet with ten Flipperz used to wait for ten
+      // sequential calls before anything appeared.
+      var infos = await C.mapLimited(ids, function (id) { return C.tokenInfo(id); }, 5, 3);
+      if (seq !== loadSeq) return;
+      mine = infos.filter(Boolean);
+      var missed = ids.length - mine.length;
+      if (missed > 0) {
+        // never quietly show fewer Flipperz than the wallet holds
+        say(missed + ' of your ' + ids.length + ' Flipperz could not be read. '
+            + 'Refresh to try again before saving anything.');
+      }
+      var asleep = mine.filter(function (t) { return !t.active; });
+      if (!mine.length) say('This wallet holds no Flipperz. Mint one first.');
+      else if (!asleep.length) say('All your Flipperz are already active and earning.');
+      else {
+        say('Tap one or several to wake. Activating burns 25,000 $FLIP each, for good.');
+        if (asleep.length === 1) { picked = [asleep[0].id]; chosen = asleep[0].id;
+                                   window.__stackersChosen = chosen; }
+      }
+      window.__stackersMine = mine.map(function (t) { return t.id; });
+      paintMine();
+    } catch (e) { say('Could not read your Flipperz. Refresh to try again.'); }
+    minesLoaded = true;
+    paintBtn(window.stackersWallet.get());
+    paintReforge();
+  }
+
+  function paintBtn(state) {
+    btn.removeAttribute('aria-disabled');
+    if (!state || !state.addr) { btn.textContent = 'Connect wallet to activate'; return; }
+    if (state.chain && C.cfg.chainHex && state.chain !== C.cfg.chainHex) {
+      btn.textContent = 'Switch to Robinhood Chain'; return;
+    }
+    if (!C.cfg.stack) { btn.textContent = 'Activation opens when $FLIP is live'; btn.setAttribute('aria-disabled', 'true'); return; }
+    if (!minesLoaded) { btn.textContent = 'Looking up your Flipperz...'; btn.setAttribute('aria-disabled', 'true'); return; }
+    if (!mine.length) { btn.textContent = 'No Flipperz in this wallet'; btn.setAttribute('aria-disabled', 'true'); return; }
+    if (!picked.length) { btn.textContent = 'Pick a Flipper above'; btn.setAttribute('aria-disabled', 'true'); return; }
+
+    // several asleep at once: one wallet confirmation each, but one press here
+    var sleeping = picked.filter(function (id) {
+      var t = mine.filter(function (x) { return x.id === id; })[0];
+      return t && !t.active;
+    });
+    if (picked.length > 1) {
+      if (!sleeping.length) {
+        btn.textContent = 'Those are all active. Pick sleeping ones to activate';
+        btn.setAttribute('aria-disabled', 'true'); return;
+      }
+      var each = tier && tier.idx ? tier.b : '25,000';
+      btn.textContent = 'Activate ' + sleeping.length + ' Flipperz at '
+        + (tier ? tier.t : '1x') + ' (' + each + ' $FLIP each)';
+      return;
+    }
+    if (phase === 'approve') { btn.textContent = 'Approving in your wallet...'; btn.setAttribute('aria-disabled', 'true'); return; }
+    if (phase === 'activate') { btn.textContent = 'Activating in your wallet...'; btn.setAttribute('aria-disabled', 'true'); return; }
+    var pickT = mine.filter(function (t) { return t.id === chosen; })[0];
+    // Whether a tier can be bought is decided by what this Flipper has burned
+    // for its own tier, which is what the contract checks, not by the
+    // multiplier it shows. A fused Flipper's multiplier carries the weight it
+    // absorbed plus the fuse bonus, so a 3.9x survivor can still be sitting
+    // at Bronze itself. Comparing 3.5x against 3.9x told every buyer of a
+    // fused Flipper that there was nothing left to upgrade.
+    var ownBurn = pickT && pickT.tierBurned ? BigInt(pickT.tierBurned) : 0n;
+    var ownTier = tierNameFor(ownBurn);
+    var fused = pickT && pickT.parts > 1;
+    if (pickT && pickT.active) {
+      // already earning: the only thing left to buy is a higher tier
+      if (!tier || !tier.idx) {
+        btn.textContent = '#' + chosen + ' is active' + (fused ? ' (own tier ' + ownTier + ')' : '')
+          + '. Pick a higher tier to upgrade';
+        btn.setAttribute('aria-disabled', 'true'); return;
+      }
+      if (burnOf(tier) <= ownBurn) {
+        btn.textContent = '#' + chosen + ' is already ' + ownTier
+          + (fused ? ' (its ' + (pickT.weight / 100) + 'x includes what it absorbed)' : '')
+          + '. Pick a higher tier';
+        btn.setAttribute('aria-disabled', 'true'); return;
+      }
+      // say what the multiplier becomes, which for a fused Flipper is not the
+      // tier's number: own tier plus absorbed weight, times the fuse bonus
+      var after = multAfter(pickT, tier);
+      // the charge is the difference from what this Flipper has burned for its
+      // own tier, which for a fused one is not what its multiplier suggests
+      var diff = burnOf(tier) - ownBurn;
+      btn.textContent = 'Upgrade #' + chosen + ' to ' + tier.t
+        + ' for ' + Number(diff / 1000000000000000000n).toLocaleString() + ' $FLIP'
+        + (fused && after ? ' (' + (pickT.weight / 100) + 'x becomes ' + after + 'x)' : '');
+      return;
+    }
+    // A Flipper that has been sold keeps whatever the last owner burned. The
+    // contract only sets the base tier when nothing has been burned yet, so
+    // waking one that already sits at 1.4x costs the same 25,000 and wakes it
+    // at 1.4x, not at 1x. Saying 1x here told a buyer they were losing the tier
+    // they had just paid extra for.
+    var asleepW = pickT && pickT.weight ? pickT.weight : 100;
+    var asleepAt = (asleepW / 100) + 'x';
+    if (tier && tier.idx) {
+      if (burnOf(tier) <= ownBurn) {
+        // the chain would revert this: you cannot buy a tier you already hold
+        btn.textContent = '#' + chosen + ' already wakes at ' + asleepAt
+          + ' (own tier ' + ownTier + '). Pick a higher tier, or none';
+        btn.setAttribute('aria-disabled', 'true');
+        return;
+      }
+      // two burns: 25,000 to wake it, then the rest to climb. Two wallet prompts.
+      btn.textContent = 'Activate #' + chosen + ' at ' + tier.t
+        + ' (' + tier.b + ' $FLIP, 2 steps)';
+    } else {
+      btn.textContent = 'Activate #' + chosen + ' at ' + asleepAt
+        + ' (burn 25,000 $FLIP)';
+    }
+  }
+
+  btn.addEventListener('click', async function () {
+    var st = window.stackersWallet.get();
+    if (!st.addr) { window.stackersWallet.connect(); return; }
+    if (btn.getAttribute('aria-disabled')) return;
+    if (st.chain && C.cfg.chainHex && st.chain !== C.cfg.chainHex) { window.stackersWallet.switchChain(); return; }
+    try {
+      // Several picked: wake them one after another. The contract activates a
+      // single token per call, so this is one confirmation each, but the user
+      // only has to line them up once.
+      var many = picked.filter(function (id) {
+        var t = mine.filter(function (x) { return x.id === id; })[0];
+        return t && !t.active;
+      });
+      if (picked.length > 1 && many.length) {
+        var tierIdxM = tier && tier.idx ? tier.idx : 0;
+        var burnM = await C.activateBurn();
+        var extraM = 0n;
+        if (tierIdxM > 0) {
+          var tgtM = await C.tierBurnAt(tierIdxM);
+          var baseM = await C.tierBurnAt(0);
+          extraM = tgtM > baseM ? tgtM - baseM : 0n;
+        }
+        var needAll = (burnM + extraM) * BigInt(many.length);
+        if (!(await hasGas(st.addr))) { phase = 'idle'; paintBtn(st); return; }
+        var allowM = await C.stackAllowance(st.addr);
+        if (allowM !== null && allowM < needAll) {
+          phase = 'approve'; paintBtn(st);
+          say('Approving ' + Number(needAll / 1000000000000000000n).toLocaleString()
+              + ' $FLIP, enough for all ' + many.length + '. Waiting...');
+          var hA = await C.approveStack(st.addr, needAll);
+          await C.confirmTx(hA);
+          phase = 'idle'; paintBtn(st);
+          say('Approved. Press again to wake all ' + many.length + '.');
+          return;
+        }
+        phase = 'activate'; paintBtn(st);
+        var okN = 0, failN = [];
+        for (var mi = 0; mi < many.length; mi++) {
+          var mid = many[mi];
+          try {
+            say('Waking #' + mid + '  (' + (mi + 1) + ' of ' + many.length + ')');
+            var hm = await C.activate(mid, st.addr);
+            await C.confirmTx(hm);
+            if (tierIdxM > 0) {
+              say('#' + mid + ' awake, now burning for ' + tier.t
+                  + '  (' + (mi + 1) + ' of ' + many.length + ')');
+              var hm2 = await C.upgradeTier(mid, tierIdxM, st.addr);
+              await C.confirmTx(hm2);
+            }
+            okN++;
+          } catch (em) {
+            var msgm = (em && em.message) || String(em);
+            if (/denied|reject/i.test(msgm)) {
+              say('Stopped. ' + okN + ' of ' + many.length + ' woken.');
+              break;
+            }
+            failN.push(mid);
+          }
+        }
+        phase = 'idle';
+        picked = [];
+        chosen = null;
+        await loadMine(st.addr);
+        say(failN.length
+          ? okN + ' woken, ' + failN.length + ' failed (#' + failN.slice(0, 5).join(', #') + ').'
+          : okN + ' Flipperz are awake. They start earning at the next hourly round.');
+        return;
+      }
+
+      // Read this Flipper's live state instead of trusting the cached list.
+      // After a successful activation the cache is a step behind, and acting
+      // on it sends an activate() that the contract has to reject.
+      var pickT;
+      try { pickT = await C.tokenInfo(chosen); }
+      catch (e0) { pickT = mine.filter(function (t) { return t.id === chosen; })[0]; }
+
+      // Already awake: this is an upgrade, not an activation. The contract
+      // charges only the difference from what this Flipper has already burned.
+      if (pickT && pickT.active) {
+        if (!tier || !tier.idx) return;
+        var tgt = await C.tierBurnAt(tier.idx);
+        var done = await C.tokenTierBurned(chosen);
+        var owe = tgt > done ? tgt - done : 0n;
+        if (owe === 0n) { say('#' + chosen + ' is already at that tier or higher.'); return; }
+        var al = await C.stackAllowance(st.addr);
+        if (al !== null && al < owe) {
+          phase = 'approve'; paintBtn(st);
+          var hu = await C.approveStack(st.addr, owe);
+          say('Approving ' + Number(owe / 1000000000000000000n).toLocaleString()
+              + ' $FLIP for the upgrade. Waiting...');
+          await C.confirmTx(hu);
+          phase = 'idle'; paintBtn(st);
+          say('Approved. Press again to upgrade.');
+          return;
+        }
+        phase = 'activate'; paintBtn(st);
+        say('Upgrading #' + chosen + ' to ' + tier.t + '. Waiting for it to confirm...');
+        var hup = await C.upgradeTier(chosen, tier.idx, st.addr);
+        await C.confirmTx(hup);
+        phase = 'idle';
+        var up = chosen;
+        await loadMine(st.addr);
+        say('#' + up + ' is now ' + tier.t + '. The new weight counts from the next round.');
+        return;
+      }
+
+      var burn = await C.activateBurn();
+      // a tier above 1x is a second burn on top of activation, and the button
+      // has to approve for both or the upgrade fails after the wake succeeds
+      var tierIdx = tier && tier.idx ? tier.idx : 0;
+      var tierCost = 0n;
+      if (tierIdx > 0) {
+        var target = await C.tierBurnAt(tierIdx);
+        var already = await C.tierBurnAt(0);
+        tierCost = target > already ? target - already : 0n;
+      }
+      var need = burn + tierCost;
+
+      // Check the balance before asking for a signature.
+      //
+      // Activation burns 25,000 $FLIP, and the commonest failure by far is
+      // somebody activating their second or third Flipper after the earlier
+      // ones already spent what they had. The chain reverts on the burn and the
+      // catch below used to answer 'Nothing was burned', which is true and
+      // useless: it does not say how much is needed, how much they hold, or
+      // where to get more. Three real holders hit this today, each of them
+      // after activating successfully once or more.
+      //
+      // Reading the balance first turns a failed transaction and a confusing
+      // message into a sentence that says exactly what to do, and costs them
+      // nothing in gas.
+      var have = await C.stackBalance(st.addr);
+      if (have !== null && have < need) {
+        var short = need - have;
+        var fmt = function (v) {
+          return Number(v / 1000000000000000000n).toLocaleString();
+        };
+        phase = 'idle'; paintBtn(st);
+        sayBuy('Not enough $FLIP. Waking #' + chosen + (tierIdx > 0 ? ' at ' + tier.t : '')
+            + ' burns ' + fmt(need) + ' and this wallet holds ' + fmt(have)
+            + ', so you need ' + fmt(short) + ' more, then press the button again.');
+        return;
+      }
+
+      if (!(await hasGas(st.addr))) { phase = 'idle'; paintBtn(st); return; }
+      var allow = await C.stackAllowance(st.addr);
+      if (allow !== null && allow < need) {
+        // Approve enough for every sleeping Flipper in the wallet, not just
+        // this one. Approving exactly one activation means the allowance is
+        // spent by the burn, so the next Flipper needs another two popups,
+        // and a wallet holding ten needs twenty. Bounded on purpose: no
+        // unlimited approval, just enough for what is actually here plus a
+        // little headroom for a tier upgrade.
+        var asleepCount = mine.filter(function (t) { return !t.active; }).length || 1;
+        var want = need * BigInt(asleepCount) + burn * 2n;
+        phase = 'approve'; paintBtn(st);
+        say('Your wallet will show a spending cap of '
+            + (Number(want / 1000000000000000000n)).toLocaleString()
+            + ' $FLIP. That is an allowance covering all '
+            + asleepCount + (asleepCount === 1 ? ' sleeping Flipper' : ' sleeping Flipperz')
+            + ' plus a tier upgrade, so you are not asked twice every time. '
+            + 'Activating still burns only 25,000 each.');
+        var h1 = await C.approveStack(st.addr, want);
+        await C.confirmTx(h1);
+        phase = 'idle'; paintBtn(st);
+        say('Approved. Press the button again to activate, and the rest will need only one press each.');
+        return;
+      }
+      phase = 'activate'; paintBtn(st);
+      var h2 = await C.activate(chosen, st.addr);
+      say(tierIdx > 0
+        ? 'Step 1 of 2: waking #' + chosen + ', burning 25,000 $FLIP. The '
+          + tier.t + ' burn is the next transaction.'
+        : 'Activation sent. Waiting for it to confirm...');
+      await C.confirmTx(h2);   // never say it woke up unless it really did
+      if (tierIdx > 0) {
+        try {
+          say('Step 2 of 2: #' + chosen + ' is awake. Approve the second burn of '
+              + Number(tierCost / 1000000000000000000n).toLocaleString()
+              + ' $FLIP to reach ' + tier.t + '.');
+          var h3 = await C.upgradeTier(chosen, tierIdx, st.addr);
+          await C.confirmTx(h3);
+        } catch (eT) {
+          // the wake already happened and cost 25,000; only the climb failed,
+          // and it can be retried from the picker at any time
+          phase = 'idle';
+          await loadMine(st.addr);
+          say('#' + chosen + ' is awake at 1x, but the ' + tier.t
+              + ' burn did not go through. Pick it again to upgrade whenever you like.');
+          return;
+        }
+      }
+      phase = 'idle';
+      var woke = chosen;
+      picked = [];
+      chosen = null;                       // do not leave the last one selected
+      await loadMine(st.addr);
+      var left = mine.filter(function (t) { return !t.active; }).length;
+      say('#' + woke + ' is awake at ' + (tierIdx > 0 ? tier.t : '1x')
+          + '. It starts earning at the next hourly round.'
+          + (left ? ' ' + left + (left === 1 ? ' Flipper is' : ' Flipperz are')
+                    + ' still asleep: pick the next one.' : ''));
+    } catch (e) {
+      phase = 'idle'; paintBtn(st);
+      var msg = (e && e.message) || '';
+      if (/denied|reject/i.test(msg)) { say('Cancelled in the wallet.'); return; }
+      // 'Nothing was burned' on its own is true and useless. It was all a
+      // holder saw when the burn reverted, so the same three people asked the
+      // same question: what do I have to do? Ask the chain why before
+      // answering, since by far the commonest cause is simply not holding the
+      // 25,000 any more after activating an earlier Flipper.
+      try {
+        var bal = await C.stackBalance(st.addr);
+        var owe = await C.activateBurn();
+        if (bal !== null && owe !== null && bal < owe) {
+          sayBuy('Not enough $FLIP. Activating burns '
+            + Number(owe / 1000000000000000000n).toLocaleString()
+            + ' and this wallet holds '
+            + Number(bal / 1000000000000000000n).toLocaleString()
+            + '. Nothing was burned and nothing was lost.');
+          return;
+        }
+      } catch (e2) { /* the chain is busy; fall through to the plain message */ }
+      say('That did not go through and nothing was burned. '
+        + (msg ? 'The wallet said: ' + msg.slice(0, 140) : 'Try again in a moment.'));
+    }
+  });
+
+  // ---------------- reforge: the absorbed parts' ladder ----------------
+  var rfSec = document.getElementById('reforgeSec');
+  var rfInfo = null;
+  var rfTarget = 0;
+  var rfBusy = false;
+  var rfSeq = 0;
+  async function paintReforge() {
+    if (!rfSec || !C.reforgeInfo || !C.cfg.reforge) { if (rfSec) rfSec.hidden = true; return; }
+    var st = window.stackersWallet && window.stackersWallet.get();
+    var t = chosen && mine.filter(function (x) { return x.id === chosen; })[0];
+    if (!st || !st.addr || !t || !t.active || !(t.parts > 1)) { rfSec.hidden = true; return; }
+    rfSec.hidden = false;
+    var seq = ++rfSeq;
+    var state = document.getElementById('rfState');
+    var rungs = document.getElementById('rfRungs');
+    var btn2 = document.getElementById('rfBtn');
+    state.textContent = 'reading #' + t.id + '...';
+    var info = null;
+    try { info = await C.reforgeInfo(t.id, st.addr); } catch (e) { /* below */ }
+    if (seq !== rfSeq) return;
+    if (!info) { state.textContent = 'could not read the reforge contract, try again in a moment'; return; }
+    rfInfo = info;
+    var bonus = t.parts >= 3 ? 1.3 : 1.2;
+    var partsN = t.parts - 1;
+    if (info.headroom === 0) {
+      state.textContent = '#' + t.id + ': absorbed parts already at Top Tier. Nothing left to reforge.';
+      state.style.color = 'var(--accent-hi,#35d07f)';
+      rungs.innerHTML = ''; btn2.hidden = true;
+      return;
+    }
+    state.style.color = 'var(--gold,#d8a33a)';
+    state.textContent = '#' + t.id + ': ' + partsN + ' absorbed part' + (partsN > 1 ? 's' : '')
+      + ' averaging ' + (info.avg / 100).toFixed(2) + 'x'
+      + (info.extra ? ' (' + (info.extra / 100).toFixed(2) + ' added so far)' : '')
+      + '. Room left: ' + (info.headroom / 100).toFixed(2) + 'x';
+    rungs.innerHTML = '';
+    var names = { 140: 'TIER TWO', 190: 'TIER THREE', 250: 'TIER FOUR', 350: 'TOP TIER' };
+    C.RF_RUNGS.forEach(function (r) {
+      var q = info.quotes[r] || 0n;
+      var card = document.createElement('div');
+      card.className = 'tiercard' + (r === 350 ? ' top' : '') + (r === rfTarget ? ' sel' : '');
+      card.style.cursor = q > 0n ? 'pointer' : 'default';
+      card.style.opacity = q > 0n ? '1' : '0.4';
+      // what the whole multiplier becomes: own tier weight + absorbed + extra + climb, times the bonus
+      var after = Math.round(((t.weight / bonus) + (r - info.avg) * partsN) * bonus) / 100;
+      card.innerHTML = '<div class="mult">' + (r / 100) + 'x each</div><div class="nm">' + names[r] + '</div>'
+        + '<div class="cost">' + (q > 0n ? Number(q / 1000000000000000000n).toLocaleString() + ' $FLIP' : 'reached') + '</div>'
+        + (q > 0n ? '<div class="cost">' + (t.weight / 100) + 'x becomes ' + after.toFixed(2) + 'x</div>' : '');
+      if (q > 0n) {
+        card.addEventListener('click', function () { rfTarget = r; paintReforge(); });
+      }
+      rungs.appendChild(card);
+    });
+    if (rfTarget && info.quotes[rfTarget] > 0n) {
+      btn2.hidden = false;
+      btn2.textContent = 'Reforge #' + t.id + ' to ' + names[rfTarget] + ' parts ('
+        + Number(info.quotes[rfTarget] / 1000000000000000000n).toLocaleString() + ' $FLIP)';
+    } else {
+      btn2.hidden = true;
+    }
+  }
+  document.getElementById('rfBtn').addEventListener('click', async function () {
+    if (rfBusy || !rfInfo || !rfTarget) return;
+    var st = window.stackersWallet && window.stackersWallet.get();
+    var msg = document.getElementById('rfMsg');
+    var btn2 = document.getElementById('rfBtn');
+    if (!st || !st.addr) { window.stackersWallet.connect(); return; }
+    var q = rfInfo.quotes[rfTarget];
+    rfBusy = true; btn2.disabled = true;
+    try {
+      if (rfInfo.allowance < q) {
+        btn2.textContent = 'approve first...';
+        msg.textContent = 'two confirmations: approve, then reforge';
+        await C.confirmTx(await C.approveStackForReforge(st.addr, q));
+      }
+      btn2.textContent = 'reforging...';
+      await C.confirmTx(await C.reforge(chosen, rfTarget, st.addr));
+      msg.textContent = 'reforged. The new weight counts from the next round.';
+      rfTarget = 0;
+      await loadMine(st.addr);
+    } catch (e) {
+      msg.textContent = /denied|reject/i.test((e && e.message) || '')
+        ? 'cancelled in the wallet'
+        : 'that did not go through: ' + String((e && e.message) || '').slice(0, 80);
+    } finally {
+      rfBusy = false; btn2.disabled = false;
+      paintReforge();
+    }
+  });
+
+  document.addEventListener('wallet', function (e) {
+    paintBtn(e.detail);
+    paintReforge();
+    if (e.detail && e.detail.addr) loadMine(e.detail.addr);
+  });
+  var st0 = window.stackersWallet && window.stackersWallet.get();
+  paintBtn(st0);
+  if (st0 && st0.addr) loadMine(st0.addr);
+
+  // The token address lives on the NFT contract, not in this file, and it is
+  // only cached once mintState has run. Resolve it on load so the button
+  // reflects the chain rather than an empty config.
+  C.mintState(st0 && st0.addr ? st0.addr : null)
+    .then(function () { paintBtn(window.stackersWallet.get()); })
+    .catch(function () {});
+
+  // the wallet restores asynchronously; if its event landed before this script
+  // was listening, pick the address up here instead of waiting forever
+  var tries = 0;
+  var waitForWallet = setInterval(function () {
+    var w = window.stackersWallet && window.stackersWallet.get();
+    if (w && w.addr) {
+      clearInterval(waitForWallet);
+      if (!minesLoaded) loadMine(w.addr);
+      paintBtn(w);
+    } else if (++tries > 20) { clearInterval(waitForWallet); }
+  }, 500);
+})();
+</script>
+
+<script>
+/* Saving a split, which the site never did before.
+   The picker used to change only this page: nothing reached the chain, so every
+   Flipper sat on the contract's default of 100% USDG no matter what was chosen
+   here. This sends it. */
+(function () {
+  var C = window.stackersContracts;
+  if (!C || !C.setSplit) return;
+  // the engine's asset indices, in the order they were registered
+  // Position here is the asset's index in the engine, so this list is append
+  // only: reordering it would silently point every holder's saved split at a
+  // different asset.
+  var ORDER = ['AAPLx','MSFTx','NVDAx','AMZNx','GOOGLx','METAx','TSLAx','PLTRx',
+               'AMDx','GMEx','SPCXx','USDG','PONS'];
+  // The engine's own asset list, by symbol, read once at load. This is what
+  // maps a tile to an index from now on; ORDER above is only the fallback
+  // for a page that could not read the engine. Tiles for coins the engine
+  // does not list are hidden, and $FLIP is a real asset only where the
+  // engine has one (the third engine): before that it meant USDG plus the
+  // converter, and that path is kept for exactly that case.
+  var engineIdx = null;      // { 'AAPL': 0, ..., 'STACK': 13, 'HMM': 14, ... }
+  window.__stackIsAsset = false;
+  (async function () {
+    try {
+      var meta = await C.assetMetaAll();
+      var got = {};
+      Object.keys(meta).forEach(function (k) {
+        if (meta[k] && meta[k].symbol) got[String(meta[k].symbol).toUpperCase()] = Number(k);
+      });
+      if (!Object.keys(got).length) return;
+      engineIdx = got;
+      window.__stackIsAsset = got.STACK !== undefined;
+      if (!window.__stackIsAsset) {
+        // the engine before the third: no ecosystem coins yet
+        var intro = document.getElementById('pickIntro');
+        if (intro) intro.textContent = 'Eleven tokenized stocks plus USDG. Pick up to three and split your hourly earnings between them. $FLIP is not on the list because it is a burn token, not a payout: you spend it to activate, upgrade and fuse, and every one of those burns it for good. Your split decides what you collect, not how much. Try it below.';
+      }
+      document.querySelectorAll('.pick[data-sym]').forEach(function (card) {
+        var sym = card.getAttribute('data-sym').replace(/x$/, '').toUpperCase();
+        if (sym === 'STACK') {
+          var sub = card.querySelector('.sub');
+          if (sub) sub.textContent = window.__stackIsAsset ? 'Flipperz token' : 'Auto converted';
+          return;   // always shown: as an asset, or as USDG plus the converter
+        }
+        // ?preview=assets keeps tiles the engine does not list yet, so a
+        // row can be looked at on localhost before the assets go on chain.
+        // Picking one then would fail at the engine, which is the point.
+        var previewAll = /[?&]preview=assets/.test(location.search);
+        // On the engine but not announced yet: kept off the page until the
+        // post goes out. Empty this list to release them.
+        var HOLD = {};
+        card.hidden = (got[sym] === undefined || HOLD[sym]) && !previewAll;
+      });
+      // hide an ecosystem heading whose tiles are all hidden
+      document.querySelectorAll('.pickgroup').forEach(function (g) {
+        var any = Array.prototype.some.call(g.querySelectorAll('.pick'), function (c) { return !c.hidden; });
+        g.hidden = !any;
+      });
+    } catch (e) { /* the fallback list stands */ }
+  })();
+  // a tile's engine index: 'AAPLx' -> AAPL's, 'STACK' -> STACK's on the third
+  // engine or USDG's before it. -1 if the engine has no such asset.
+  function idxFor(sym) {
+    if (engineIdx) {
+      var key = String(sym).replace(/x$/, '').toUpperCase();
+      if (key === 'STACK' && !window.__stackIsAsset) key = 'USDG';
+      return engineIdx[key] === undefined ? -1 : engineIdx[key];
+    }
+    return ORDER.indexOf(sym === 'STACK' ? 'USDG' : sym);
+  }
+  var wrap = document.getElementById('splitSaveWrap');
+  var btn = document.getElementById('saveSplitBtn');
+  var msg = document.getElementById('splitMsg');
+  var alloc = document.getElementById('alloc');
+  if (!wrap || !btn) return;
+
+  // show the button whenever the picker has a selection
+  var allBox = document.getElementById('splitAll');
+  var busy = false;
+
+  function label() {
+    var owned = window.__stackersMine || [];
+    var id = window.__stackersChosen || owned[0];
+    var n = owned.length;
+    if (allBox && allBox.checked) {
+      btn.textContent = 'Save this split for all ' + n + (n === 1 ? ' Flipper' : ' Flipperz');
+      if (!busy) {
+        msg.textContent = n > 1
+          ? 'The contract takes one Flipper per transaction, so this is ' + n
+            + ' wallet confirmations, one after another.'
+          : 'One confirmation.';
+      }
+      return;
+    }
+    if (!id) { btn.textContent = 'Save this split on chain'; return; }
+    // Say the count in the button itself. 'Save this split for #1' is true but
+    // easy to read as 'save my split', and a holder with several then wonders
+    // why the rest carry on buying what they did before.
+    btn.textContent = n > 1
+      ? 'Save for #' + id + ' only (1 of ' + n + ')'
+      : 'Save this split for #' + id;
+    if (!busy && !window.__stackersChosen && n > 1) {
+      msg.textContent = 'This saves to #' + id + ' and nothing else. Tick the box above to do '
+        + 'all ' + n + ', or tap a different one in Step 3.';
+    }
+  }
+  setInterval(label, 800);
+
+  var mo = new MutationObserver(function () { wrap.hidden = alloc.hidden; });
+  mo.observe(alloc, { attributes: true, attributeFilter: ['hidden'] });
+  wrap.hidden = alloc.hidden;
+
+  btn.addEventListener('click', async function () {
+    var st = window.stackersWallet && window.stackersWallet.get();
+    if (!st || !st.addr) { window.stackersWallet.connect(); return; }
+    var owned = window.__stackersMine || [];
+    // Either every Flipper in the wallet, or the one that is selected. The
+    // contract sets one token per call, so "all" is a queue of confirmations
+    // rather than a single transaction.
+    var targets;
+    if (allBox && allBox.checked) {
+      if (!owned.length) { msg.textContent = 'This wallet holds no Flipperz yet.'; return; }
+      targets = owned.slice();
+    } else {
+      var chosen = window.__stackersChosen;
+      if (!chosen) {
+        if (!owned.length) { msg.textContent = 'This wallet holds no Flipperz yet.'; return; }
+        // Falls back to the first Flipper, which is what the button says it
+        // will do. Refusing here instead was worse: the button read 'Save this
+        // split for #1' and then did nothing when pressed, so someone who
+        // genuinely wanted one Flipper had no way to save at all.
+        //
+        // The confusion this came from was never the fallback. It was that
+        // nothing showed which Flipper had changed afterwards, so a holder with
+        // several saw fourteen of them still buying USDG and assumed the save
+        // had failed. The cards on the dashboard now say what each one buys.
+        chosen = owned[0];
+      }
+      targets = [chosen];
+    }
+    var parts = window.__stackersSplit || [];
+    if (!parts.length) { msg.textContent = 'Choose one, two or three assets first.'; return; }
+    // On the third engine $FLIP is bought like any asset. Before it, $FLIP
+    // meant USDG plus the converter: the split saved says USDG and the rest
+    // of the setup happens after the save. wantsStack is that older path.
+    var wantsStack = !window.__stackIsAsset && parts.some(function (p) { return p.sym === 'STACK'; });
+    var idxs = [], bps = [], total = 0;
+    for (var i = 0; i < parts.length; i++) {
+      var at = idxFor(parts[i].sym);
+      if (at < 0) { msg.textContent = 'Unknown asset ' + parts[i].sym; return; }
+      idxs.push(at);
+      var b = Math.round(parts[i].pct * 100);
+      bps.push(b); total += b;
+    }
+    // the contract requires exactly 10000, so absorb rounding into the first
+    if (total !== 10000) bps[0] += 10000 - total;
+    btn.setAttribute('aria-disabled', 'true');
+    busy = true;
+    var was = btn.textContent;
+    var done = 0, failed = [];
+    var desc = parts.map(function (p) { return p.pct + '% ' + p.sym; }).join(', ');
+
+    // One approval for every Flipper, where the wallet supports it.
+    //
+    // setSplit checks the caller owns the token, so unlike claiming there is no
+    // signature route a relay could use: batching in the wallet is the only way
+    // this becomes one prompt instead of thirty. If the wallet cannot, the loop
+    // below runs exactly as before.
+    if (targets.length > 1) {
+      try {
+        var mode = await C.batchSupported(st.addr);
+        if (mode) {
+          btn.textContent = 'Confirm once in your wallet...';
+          msg.textContent = 'One confirmation for all ' + targets.length + ': each buys ' + desc + '.';
+          var calls = [];
+          for (var t2 = 0; t2 < targets.length; t2++) {
+            calls.push(await C.splitCall(targets[t2], idxs, bps));
+          }
+          var bid = await C.sendCalls(calls, st.addr);
+          btn.textContent = 'Saving all ' + targets.length + '...';
+          await C.waitForCalls(bid);
+
+          // Read the chain rather than trusting the wallet: count how many
+          // actually carry the new split now.
+          var ok = 0;
+          for (var v2 = 0; v2 < targets.length; v2++) {
+            try {
+              var got = await C.splitOf(targets[v2]);
+              if (got && got.length === idxs.length
+                  && got[0] && Number(got[0].idx) === idxs[0]) ok++;
+            } catch (e2) { /* counted as not confirmed */ }
+          }
+          msg.textContent = ok === targets.length
+            ? 'Saved on all ' + targets.length + ' in one go. It applies from the next round.'
+            : ok + ' of ' + targets.length + ' saved. Press again to finish the rest.';
+          btn.textContent = was;
+          btn.removeAttribute('aria-disabled');
+          busy = false;
+          if (window.stackersReloadMine) window.stackersReloadMine();
+          return;
+        }
+      } catch (e) {
+        if (/denied|reject/i.test(String(e && e.message))) {
+          msg.textContent = 'Cancelled in the wallet. Nothing was saved.';
+          btn.textContent = was;
+          btn.removeAttribute('aria-disabled');
+          busy = false;
+          return;
+        }
+        // otherwise fall through to one at a time
+      }
+    }
+
+    for (var k = 0; k < targets.length; k++) {
+      var id = targets[k];
+      btn.textContent = targets.length > 1
+        ? 'Saving ' + (k + 1) + ' of ' + targets.length + '...'
+        : 'Saving...';
+      try {
+        msg.textContent = 'Confirm in your wallet: #' + id + ' buys ' + desc + '.'
+          + (targets.length > 1 ? '  (' + (k + 1) + ' of ' + targets.length + ')' : '');
+        var h = await C.setSplit(id, idxs, bps, st.addr);
+        await C.confirmTx(h);
+        done++;
+      } catch (e) {
+        var m = (e && e.message) || String(e);
+        if (/denied|reject/i.test(m)) {
+          msg.textContent = 'Stopped at #' + id + '. ' + done + ' saved so far.';
+          break;                       // they cancelled: do not keep prompting
+        }
+        failed.push(id);
+      }
+    }
+    // Everything else $FLIP needs, which is the part holders were missing.
+    //
+    // Saving the split alone would leave them exactly where 43 of the first 73
+    // ended up: opted in, approved, earning USDG into the vault where the
+    // converter cannot see it, and nothing on screen explaining the silence.
+    // The converter reads usdg.balanceOf(wallet), so collection has to move to
+    // the wallet as well, and that is a separate transaction per Flipper.
+    if (wantsStack && done) {
+      try {
+        msg.textContent = 'Split saved. Now switching ' + (done === 1 ? 'it' : 'them')
+          + ' to pay into your wallet, which is where the converter looks.';
+        for (var c = 0; c < targets.length; c++) {
+          if (failed.indexOf(targets[c]) >= 0) continue;
+          btn.textContent = 'Pay to wallet ' + (c + 1) + ' of ' + targets.length + '...';
+          await C.confirmTx(await C.setCollectMode(targets[c], true, st.addr));
+        }
+        var cs = await C.convertStatus(st.addr);
+        if (cs && !cs.on) {
+          btn.textContent = 'Turning on $FLIP...';
+          msg.textContent = 'One more: turn on the conversion itself.';
+          await C.confirmTx(await C.setConvert(true, 0n, st.addr));
+          cs = await C.convertStatus(st.addr);
+        }
+        if (cs && cs.approved === 0n) {
+          btn.textContent = 'Approving USDG...';
+          msg.textContent = 'Last one: approve USDG so the converter can spend it.';
+          await C.confirmTx(await C.approveUsdgForConvert(st.addr, 1000000n * 1000000n));
+        }
+        msg.textContent = 'Done. Your earnings are bought as USDG and swapped for '
+          + '$FLIP every 15 minutes, straight to your wallet. Anything already '
+          + 'sitting in your vault still needs claiming once.';
+        busy = false;
+        btn.removeAttribute('aria-disabled');
+        btn.textContent = was;
+        return;
+      } catch (e) {
+        // The split is saved either way, so say what is done and what is not
+        // rather than making it look like the whole thing failed.
+        msg.textContent = /denied|reject/i.test((e && e.message) || '')
+          ? 'Split saved, but the rest was cancelled. Your Flipperz buy USDG '
+            + 'and it stays USDG until you finish this on the My Deck page.'
+          : 'Split saved, but the $FLIP setup did not finish. You can complete '
+            + 'it on the My Deck page.';
+        busy = false;
+        btn.removeAttribute('aria-disabled');
+        btn.textContent = was;
+        return;
+      }
+    }
+
+    if (done && !failed.length) {
+      msg.textContent = done === 1
+        ? 'Saved. #' + targets[0] + ' buys ' + desc + ' from the next round.'
+        : 'Saved for ' + done + ' Flipperz. They buy ' + desc + ' from the next round.';
+    } else if (failed.length) {
+      msg.textContent = done + ' saved, ' + failed.length + ' failed (#'
+        + failed.slice(0, 5).join(', #') + '). Try those again.';
+    }
+    busy = false;
+    btn.removeAttribute('aria-disabled');
+    btn.textContent = was;
+  });
+})();
+</script>
+</body>
+</html>

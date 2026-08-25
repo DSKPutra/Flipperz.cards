@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flipperz: flip stocks every hour</title>
+<meta name="description" content="3,000 Flipperz on Robinhood Chain. Burn $FLIP to activate, pick a stock, and your NFT fills with real tokenized stock every hour. The stock lives inside the NFT and travels with it.">
+<meta property="og:title" content="Flipperz: flip stocks every hour">
+<meta property="og:description" content="3,000 Flipperz on Robinhood Chain. Burn $FLIP to activate, pick a stock, and your NFT fills with real tokenized stock every hour. The stock lives inside the NFT and travels with it.">
+<meta property="og:image" content="https://flipperz.cards/img/social_card.png">
+<meta property="og:url" content="https://flipperz.cards/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://flipperz.cards/img/social_card.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=82">
+</head>
+<body>
+
+<div class="topbar">
+  <nav class="pill">
+    <a class="logo" href="index.html">FLIPP<b>ERZ</b></a>
+    <a class="link active" href="index.html">Home</a>
+    <a class="link" href="activate.html">Activate</a>
+    <a class="link" href="fuse.html">Fuse</a>
+    <a class="link" href="gacha.html">Gacha</a>
+    <a class="link" href="leverage.html">Leverage</a>
+    <a class="link" href="dashboard.html">My Deck</a>
+    <a class="link" href="docs.html">Docs</a>
+    <button class="connect">Connect wallet</button>
+  </nav>
+</div>
+
+<div class="wrap heroX">
+  <div>
+    <div class="kicker">3,000 ON ROBINHOOD CHAIN · AND FALLING</div>
+    <h1>Flip stocks<br><span class="row2">every hour</span></h1>
+    <p class="sub">Burn to activate, pick your stocks, and your Flipper fills with them every hour on its own. The stock stays inside the NFT, so it is still there if you sell. The market never closes.</p>
+    <div class="ctas">
+      <a class="btn" href="https://opensea.io/collection/flipperz" target="_blank" rel="noopener">Buy a Flipper</a>
+      <!-- Filled by the countdown a moment after load. It carries the finished
+           shape from the start so the row is not laid out twice. -->
+      <span class="chip" data-round>next round in <b>--:--</b></span>
+      <span class="chip">supply <b data-live-supply>3,000</b></span>
+      <span class="chip">$FLIP burned <b data-stack-burned>0</b></span>
+      <span class="chip">paid to holders <b data-paid-usd>...</b></span>
+    </div>
+    <!-- The contract addresses, where somebody looking for them will look.
+         They were on the docs page and behind a CONTRACT link in the footer,
+         which is no help to the person deciding whether this is real before
+         they buy. That person wants an address they can copy and check, so
+         give them one, along with the two places worth checking it. -->
+    <div class="cas">
+      <span class="lbl">$FLIP</span><button class="ca" type="button"
+        data-ca="0x1d5aAD3c0D6066078eA60F384a2492a550dB30b0"
+        title="Click to copy">0x1d5aAD3c0D6066078eA60F384a2492a550dB30b0<i>copy</i></button><a
+        target="_blank" rel="noopener"
+        href="https://www.ponsfamily.com/launchpad/0x1d5aAD3c0D6066078eA60F384a2492a550dB30b0">buy on Pons</a>
+    </div>
+  </div>
+  <img class="heroart" src="img/founder_1of1.png" alt="The Founder, Flipper #1, one of one">
+</div>
+
+<main class="wrap">
+  <div class="bento">
+    <div class="b b-12 paidband">
+      <div class="tag">PAID TO HOLDERS, ALL TIME</div>
+      <div class="paidnum" data-paid-usd>...</div>
+      <p>Bought as real tokenized stocks, coins and commodities and put inside the NFTs, every hour, automatically.</p>
+    </div>
+    <div class="b b-3">
+      <div class="tag">SUPPLY</div>
+      <div class="huge"><span class="n" data-live-supply>3,000</span></div>
+      <p>Flipperz still alive. Minting is finished, so this number only ever falls.</p>
+    </div>
+    <div class="b b-3">
+      <div class="tag">NFTS BURNED</div>
+      <div class="huge"><span class="n" data-burned-count>0</span> <span data-burned-pct>0.00%</span></div>
+      <p>Destroyed by fusion, for good. We have not found another collection on this chain that shrinks.</p>
+      <div class="barwrap"><i data-burn-bar style="width:0%"></i></div>
+    </div>
+    <div class="b b-3">
+      <div class="tag">SUPPLY BURNED</div>
+      <div class="huge"><span class="n" data-stack-burned-pct>0.00%</span></div>
+      <p><b data-stack-burned>0</b> $FLIP gone forever, out of a billion. Burned by every activation, tier climb and fuse.</p>
+      <div class="barwrap"><i data-stack-burn-bar style="width:0%"></i></div>
+    </div>
+    <div class="b b-3">
+      <div class="tag">$FLIP STAKED</div>
+      <div class="huge"><span class="n" data-staked-pct>0.00%</span></div>
+      <p><b data-staked>0</b> $FLIP locked by <b data-stakers>0</b> wallets, out
+        of a billion. A +5% to +25% bonus on everything their Flipperz earn.
+        <a href="dashboard.html">Stake yours</a>.</p>
+      <div class="barwrap"><i data-staked-bar style="width:0%"></i></div>
+    </div>
+
+    <div class="b b-8">
+      <div class="tag">SIXTEEN WAYS TO EARN</div>
+      <p style="margin-bottom:6px">Eleven tokenized stocks and USDG, plus the Pons ecosystem: PONS, $FLIP, HMM and YOLO. Pick up to three, split your hourly earnings between them. Your split decides what you collect, not how much.</p>
+      <div class="logostrip">
+        <img src="img/logos/AAPL.png" alt="Apple"><img src="img/logos/MSFT.png" alt="Microsoft"><img src="img/logos/NVDA.png" alt="Nvidia"><img src="img/logos/AMZN.png" alt="Amazon"><img src="img/logos/GOOGL.png" alt="Alphabet"><img src="img/logos/META.png" alt="Meta"><img src="img/logos/TSLA.png" alt="Tesla"><img src="img/logos/PLTR.png" alt="Palantir"><img src="img/logos/AMD.png" alt="AMD"><img src="img/logos/GME.png" alt="GameStop"><img src="img/logos/SPCX.png" alt="SpaceX"><img src="img/logos/USDG.png" alt="USDG"><img src="img/logos/PONS.png" alt="Pons"><img src="img/logos/STACK.png" alt="$FLIP"><img src="img/logos/HMM.png" alt="HMM"><img src="img/logos/YOLO.png" alt="YOLO">
+      </div>
+      <p style="margin-top:14px"><a href="activate.html">Build your split →</a></p>
+    </div>
+    <div class="b b-4">
+      <div class="tag">THE COLLECTION</div>
+      <div class="artstack">
+        <img src="img/160.png" alt="Flipper"><img src="img/1360.png" alt="Flipper"><img src="img/2160.png" alt="Flipper">
+        <img src="img/660.png" alt="Flipper"><img src="img/1860.png" alt="Flipper"><img src="img/2760.png" alt="Flipper">
+      </div>
+    </div>
+
+    <div class="b b-6">
+      <div class="tag">FUSION</div>
+      <div class="fusepair">
+        <img src="img/860.png" alt="Flipper A"><span class="arrow">+</span>
+        <img src="img/1560.png" alt="Flipper B"><span class="arrow">→</span>
+        <img src="img/fused_single.png" alt="A fused Flipper" onerror="this.src='img/fused_three.png'">
+      </div>
+      <p style="margin-top:12px">Fuse two Flipperz: tiers add, plus 20%. Fuse three: plus 30%, gilded in gold. The absorbed ones are gone forever.</p>
+      <p style="margin-top:10px"><b>Fusing happens in <a href="dashboard.html">My Deck</a></b>: open it, tap the + on two or three of your Flipperz, then Fuse.</p>
+      <p><a href="fuse.html">Open the Fuse Workshop →</a>  <a href="fuse-feed.html" style="margin-left:14px">Watch the Fuse Feed →</a></p>
+    </div>
+    <div class="b b-6">
+      <div class="tag">HOW MUCH YOU EARN</div>
+      <p>Your tier decides how much. Burn $FLIP to climb from 1× to 3.5×. The tier stays with the NFT forever, even when sold.</p>
+      <div class="huge" style="margin-top:10px">1x <span>→</span> 3.5x</div>
+      <p style="margin-top:10px"><a href="activate.html">See the tier ladder →</a></p>
+    </div>
+  </div>
+</main>
+
+<div class="paperband">
+  <div class="wrap">
+    <h2>Four steps.<br>Then it runs itself.</h2>
+    <p class="lead">Set it up once. Your Flipper fills up while you sleep.</p>
+    <div class="stepsX">
+      <div class="stepX"><div class="num">01</div><h3>Buy</h3><p>All 3,000 are minted. Pick one up on the secondary market.</p></div>
+      <div class="stepX"><div class="num">02</div><h3>Activate</h3><p>Burn 25,000 $FLIP. It earns.</p></div>
+      <div class="stepX"><div class="num">03</div><h3>Fill up</h3><p>Pick up to three stocks. They build up inside your Flipper every hour.</p></div>
+      <div class="stepX"><div class="num">04</div><h3>Climb</h3><p>Burn to earn more. Fuse to own more.</p></div>
+    </div>
+    <div class="feeflow">
+      <div class="fee"><div class="v">80%</div><div class="k">of trading fees buy your stock</div></div>
+      <div class="fee"><div class="v">0</div><div class="k">fee to take your stock out, ever</div></div>
+      <div class="fee"><div class="v">24</div><div class="k">credits every day, delivered as pots fill</div></div>
+      <div class="fee"><div class="v">0</div><div class="k">gas to claim: we cover it</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="paperband" style="background:#0e1016">
+  <div class="wrap">
+    <h2>The stock lives<br>inside the NFT.</h2>
+    <p class="lead">Every other NFT pays you from a pool. A Flipper fills up instead, and what is inside goes with it when it sells.</p>
+    <div class="stepsX">
+      <div class="stepX"><div class="num">01</div><h3>It builds up</h3><p>Every hour your Flipper buys real tokenized stock and keeps it. Nothing to press.</p></div>
+      <div class="stepX"><div class="num">02</div><h3>It travels</h3><p>Sell the Flipper and the stock inside goes with it. A buyer can see the exact amount before they bid.</p></div>
+      <div class="stepX"><div class="num">03</div><h3>It is yours</h3><p>Take it out whenever. No fee exists in the contract, so you only pay the gas.</p></div>
+      <div class="stepX"><div class="num">04</div><h3>Only you</h3><p>Only the wallet holding a Flipper can move what that Flipper holds. No owner, no pause, no back door.</p></div>
+    </div>
+    <p class="lead" style="margin-top:26px">Hold one long enough and the stock inside is worth more than you paid. You still own the Flipper.</p>
+  </div>
+</div>
+
+<div class="paperband">
+  <div class="wrap">
+    <h2>Or earn it<br>as trading margin.</h2>
+    <p class="lead">Point a Flipper at USDG and every hourly payout lands as margin you can trade with straight away. Nothing to claim, nothing to sell, nothing lost on the way.</p>
+    <div class="stepsX">
+      <div class="stepX"><div class="num">01</div><h3>Pick USDG</h3><p>One setting on your Flipper. It keeps earning exactly as before, it just earns in dollars instead of stock.</p></div>
+      <div class="stepX"><div class="num">02</div><h3>It arrives ready</h3><p>Every hour, on the hour, paid into your own wallet. No claiming step and no swap taking a cut.</p></div>
+      <div class="stepX"><div class="num">03</div><h3>Trade it</h3><p>Long or short the same stocks your Flipper buys, with leverage, at zero fees from us.</p></div>
+      <div class="stepX"><div class="num">04</div><h3>Or change back</h3><p>Switch to stock and back whenever you like. Already holding stock? Convert it in one go on the leverage page.</p></div>
+    </div>
+    <p class="lead" style="margin-top:26px">Your Flipper earns either way. This only decides what it hands you. <a href="leverage.html">See the leverage page</a>.</p>
+  </div>
+</div>
+
+<div class="grailband">
+  <div class="wrap">
+    <h2>Ten one of a kind pieces.</h2>
+    <p class="lead">Every normal Flipper has a plain background. The ten grails have living ones. That is how you spot them. Five are below. Five stay hidden.</p>
+    <div class="grailrow">
+      <img src="img/367.png" alt="The Demon">
+      <img src="img/817.png" alt="The Golden God">
+      <img src="img/818.png" alt="The Angel">
+      <img src="img/1055.png" alt="The Dead King">
+      <img src="img/1146.png" alt="The Golden Stag">
+    </div>
+  </div>
+</div>
+
+<div class="marquee" aria-label="Collection samples">
+  <div class="track" id="mtrack"></div>
+</div>
+
+<!-- Discord, once, where somebody who has read the page lands. Not in the top
+     nav: that row already wraps onto two lines on a phone and adding to it is
+     what made the chips jump about before. -->
+<div class="wrap" style="padding:0 0 64px">
+  <a class="vox" href="https://discord.gg/ZsMeAP9VU" target="_blank" rel="noopener"
+     style="display:flex;align-items:center;justify-content:center;gap:14px;
+            padding:22px 20px;border:2px solid var(--line);background:var(--panel2);
+            text-decoration:none;color:var(--text);font-family:var(--mono);
+            font-weight:800;letter-spacing:.04em">
+    <svg viewBox="0 0 24 18" width="26" height="20" aria-hidden="true" style="flex:none">
+      <path fill="currentColor" d="M20.3 1.6A19 19 0 0 0 15.6.2l-.3.5a17.5 17.5 0 0 0-6.6 0L8.4.2a19 19 0 0 0-4.7 1.4C.7 6.1-.1 10.4.3 14.7a19.2 19.2 0 0 0 5.8 2.9l1.2-1.9c-.6-.3-1.3-.6-1.9-1l.5-.4a13.6 13.6 0 0 0 12.2 0l.5.4c-.6.4-1.2.7-1.9 1l1.2 1.9a19.1 19.1 0 0 0 5.8-2.9c.5-5-.8-9.2-3.4-13.1zM8.3 12.2c-1.1 0-2.1-1-2.1-2.3s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.3-2.1 2.3zm7.4 0c-1.2 0-2.1-1-2.1-2.3s.9-2.4 2.1-2.4 2.1 1.1 2.1 2.4-.9 2.3-2.1 2.3z"/>
+    </svg>
+    <span>JOIN THE DISCORD</span>
+    <span style="color:var(--muted);font-weight:500;letter-spacing:0">
+      questions, holders, and every payout as it happens</span>
+  </a>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbar">
+      <div class="fbrand">
+        <a class="fmark" href="index.html">FLIPP<b>ERZ</b></a>
+        <p class="ftag">Earning every hour on Robinhood Chain. Only ever shrinking.</p>
+      </div>
+      <nav class="fnav" aria-label="Footer">
+        <a href="https://opensea.io/collection/flipperz" target="_blank" rel="noopener">Buy</a>
+        <a href="activate.html">Activate</a>
+        <a href="fuse.html">Fuse</a>
+        <a href="leverage.html">Leverage</a>
+        <a href="dashboard.html">My Deck</a>
+        <a href="docs.html">Docs</a>
+        <span class="sep"></span>
+        <a class="ext" href="https://x.com/flipperzcards">X</a>
+        <a class="ext" href="https://discord.gg/ZsMeAP9VU">DISCORD</a>
+        <a class="ext" href="https://opensea.io/collection/flipperz">OPENSEA</a>
+        <a class="ext" href="https://robinhoodchain.blockscout.com/address/0x8C646c7D3f9Af3afd6cDccd3dc00A01Bf2d1298d">CONTRACT</a>
+      </nav>
+    </div>
+    <div class="frule"></div>
+    <div class="ffine">
+      <p class="fnote">Only trust contract addresses listed on <a href="docs.html#contracts">this site</a>. We will never message you first, and we will never ask you to sign anything on another site.</p>
+      <p class="disc">
+      <b>Disclaimer.</b> Flipperz is an experimental NFT project on Robinhood Chain. Nothing on this site is financial, investment, or legal advice. $FLIP and tokenized stocks are volatile digital assets that can lose value, including to zero; tokenized stocks are not shares and confer no shareholder rights. Earnings depend entirely on trading activity and are not guaranteed, promised, or fixed. Smart contracts carry risk of bugs and exploits. Interact only with the contract addresses listed on this site. Digital assets may be restricted in your jurisdiction; you are responsible for your own tax and legal obligations. Never share your seed phrase. The team will never message you first. Participate only with funds you can afford to lose.
+      </p>
+    </div>
+    <div class="copyline">© <span data-year></span> Flipperz · Not affiliated with Robinhood Markets, Inc. or any listed company. All stock names belong to their respective owners.</div>
+  </div>
+</footer>
+
+<script src="assets/contracts.js?v=140"></script>
+<script src="assets/wallet.js?v=100"></script>
+<script src="assets/app.js?v=100"></script>
+
+
+<script>
+(function () {
+  // marquee: 24 unique tokens; track duplicated for the loop, copies never on screen together
+  var ids = [];
+  for (var i = 60; i < 2460; i += 100) ids.push(i);
+  var track = document.getElementById('mtrack');
+  var half = ids.map(function (id) { return '<img src="img/' + id + '.png" alt="Flipper sample">'; }).join('');
+  track.innerHTML = half + half;
+})();
+
+// Copy the token contract to the clipboard.
+//
+// The full address is on screen and the same full address is what gets copied,
+// taken from the data attribute rather than from the text, so nothing that
+// happens to the markup can put a shortened or decorated string on somebody's
+// clipboard. An address is the one thing here that has to be exact.
+(function () {
+  document.querySelectorAll('button.ca').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var full = b.getAttribute('data-ca');
+      var tag = b.querySelector('i');
+      var done = function (ok) {
+        tag.textContent = ok ? 'copied' : 'press ctrl+c';
+        b.classList.toggle('done', ok);
+        setTimeout(function () { tag.textContent = 'copy'; b.classList.remove('done'); }, 1800);
+      };
+      // navigator.clipboard needs a secure context and permission, and neither
+      // is guaranteed. Falling back to a selection puts the address in front of
+      // the person rather than silently doing nothing.
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(function () { done(true); },
+                                                 function () { select(full); done(false); });
+      } else { select(full); done(false); }
+    });
+  });
+
+  function select(text) {
+    var t = document.createElement('input');
+    t.value = text;
+    t.style.position = 'fixed';
+    t.style.opacity = '0';
+    document.body.appendChild(t);
+    t.select();
+    try { document.execCommand('copy'); } catch (e) { /* the address is selected */ }
+    setTimeout(function () { t.remove(); }, 4000);
+  }
+})();
+</script>
+</body>
+</html>

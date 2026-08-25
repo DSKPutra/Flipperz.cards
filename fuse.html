@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuse | Flipperz</title>
+<meta name="description" content="Fuse Flipperz into one, then pick which traits survive. The picture redraws. Rarity never changes.">
+<meta property="og:title" content="Fuse | Flipperz">
+<meta property="og:description" content="Fuse Flipperz into one, then pick which traits survive. The picture redraws. Rarity never changes.">
+<meta property="og:image" content="https://flipperz.cards/img/social_card.png">
+<meta property="og:url" content="https://flipperz.cards/fuse.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://flipperz.cards/img/social_card.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=82">
+<style>
+/* The trait workshop, in the My Deck design language: black ground, big
+   display type, mono kickers, hairline panels, accent colour for money and
+   selection and nothing else. */
+:root{
+  --d-bg:#07090c;--d-p:#0d1116;--d-p2:#11161c;
+  --d-line:rgba(255,255,255,.07);--d-line2:rgba(255,255,255,.14);
+  --d-text:#f4f6f9;--d-muted:#c3cad6;--d-dim:#9aa3b3;
+  --d-acc:#3dd67e;--d-acc2:#7ee2a8;--d-gold:#e8c765;--d-red:#e5748a;--d-cyan:#5cc8e0;
+  --d-mono:'JetBrains Mono',Consolas,monospace;
+  --d-sans:'Inter',system-ui,-apple-system,sans-serif;
+  --d-disp:'Space Grotesk',var(--d-sans);
+}
+body.ws{background:var(--d-bg);color:var(--d-text);font-family:var(--d-sans);-webkit-font-smoothing:antialiased}
+body.ws:before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(1200px 520px at 30% -10%,rgba(61,214,126,.10),transparent 60%)}
+body.ws main{position:relative;z-index:1;max-width:1500px;margin:0 auto;padding:18px 24px 80px}
+/* The site stylesheet makes .hero a two column grid for the home page. This
+   page stacks: without this the kicker sat in one column and the heading in
+   the other, with a chasm between them. */
+body.ws .hero{display:block;padding:0;gap:0}
+body.ws .topbar{z-index:60}
+.k{font-family:var(--d-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--d-dim)}
+.notice{margin:18px 0 26px;padding:14px 18px;border:1px solid rgba(232,199,101,.45);border-radius:6px;
+  background:rgba(232,199,101,.06);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+/* An author `display` beats the browser's own [hidden] rule, so this banner
+   ignored its hidden attribute and announced a free trait swap on every
+   Flipper, whether it had one or not. */
+.notice[hidden]{display:none}
+.notice b{color:var(--d-gold);font-weight:600}
+.notice .sp{flex:1}
+.btn{font-family:var(--d-mono);font-size:12px;font-weight:700;padding:11px 16px;border-radius:6px;border:1px solid var(--d-line2);
+  background:transparent;color:var(--d-text);cursor:pointer}
+.btn.gold{border-color:rgba(232,199,101,.6);color:var(--d-gold)}
+.btn.p{background:var(--d-acc);color:#04120a;border-color:var(--d-acc);box-shadow:0 8px 30px rgba(61,214,126,.22)}
+.btn.p:hover{background:var(--d-acc2)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+/* the same size the rest of the site sets for a page title: 84px was tuned
+   for the two short words this heading used to be and swamps a longer one */
+.hero h1{font-family:var(--d-disp);font-weight:700;font-size:clamp(32px,5.2vw,58px);letter-spacing:-.02em;line-height:1.05;margin:8px 0 10px}
+.hero h1 i{font-style:normal;color:var(--d-acc)}
+.hero p{color:var(--d-muted);font-size:17px;margin:0;max-width:640px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:34px 0 40px}
+.stats>div{padding:0 18px}
+.stats>div:first-child{padding-left:0}
+.stats>div+div{border-left:1px solid var(--d-line)}
+.stats .v{font-family:var(--d-disp);font-weight:700;font-size:34px;letter-spacing:-.02em;margin:8px 0 6px}
+.stats .s{color:var(--d-dim);font-size:14px}
+.grid{display:grid;grid-template-columns:430px 1fr;gap:30px;align-items:start}
+.panel{background:var(--d-p);border:1px solid var(--d-line);border-radius:8px;padding:30px}
+.art{position:relative;border-radius:6px;overflow:hidden;background:#000;aspect-ratio:1}
+.art img{display:block;width:100%;height:100%;image-rendering:pixelated}
+.art .chip{position:absolute;top:12px;left:12px;font-family:var(--d-mono);font-size:13px;font-weight:700;color:var(--d-gold);
+  background:rgba(5,6,8,.85);border:1px solid var(--d-line2);padding:6px 10px;border-radius:5px}
+.art .busy{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,6,8,.55);font-family:var(--d-mono);font-size:12px;color:var(--d-acc)}
+.art.loading .busy{display:flex}
+.idrow{display:flex;align-items:baseline;gap:14px;margin:22px 0 6px}
+.idrow b{font-family:var(--d-disp);font-size:28px;font-weight:700}
+.idrow span{font-family:var(--d-mono);font-size:13px;color:var(--d-muted)}
+.sub{color:var(--d-muted);font-size:15px}
+.hr{border-top:1px solid var(--d-line);margin:22px 0 18px}
+.pv{color:var(--d-dim);font-size:14px;line-height:1.55}
+.look{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 6px;padding:14px 16px;border:1px solid var(--d-line);border-radius:6px;background:var(--d-p2)}
+.look .k{margin-right:6px}
+.look .opt{padding:8px 16px 8px 12px}
+.look .hint{color:var(--d-dim);font-size:13px;margin-left:auto}
+.rows.off{opacity:.38;pointer-events:none}
+.thead{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;margin:24px 0 8px}
+.thead span{font-family:var(--d-mono);font-size:11px;color:var(--d-dim);letter-spacing:.08em}
+.thead span+span{padding-left:6px}
+.trow{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--d-line)}
+.trow .n{color:var(--d-muted);font-size:15px}
+.opt{display:inline-flex;align-items:center;gap:8px;font-size:14px;padding:7px 14px 7px 10px;border-radius:6px;border:1px solid var(--d-line2);
+  color:var(--d-dim);background:transparent;cursor:pointer;font-family:var(--d-sans)}
+.opt:hover{border-color:rgba(255,255,255,.28)}
+.opt.on{color:var(--d-text);font-weight:500;border-color:rgba(61,214,126,.7);background:rgba(61,214,126,.11)}
+.opt .dot{width:10px;height:10px;border-radius:50%;background:transparent;border:1px solid var(--d-line2)}
+.opt.on .dot{background:var(--d-acc);border-color:var(--d-acc)}
+.opt.none{font-style:italic}
+.applyrow{display:flex;align-items:center;gap:20px;margin-top:22px;padding-top:22px;border-top:1px solid var(--d-line);flex-wrap:wrap}
+.applyrow .msg{color:var(--d-dim);font-size:14px}
+.how{margin-top:48px}
+.how .hd{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.how .hd:after{content:"";flex:1;border-top:1px solid var(--d-line)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{border-radius:8px;padding:22px;border:1px solid;min-height:160px}
+.card .t{font-family:var(--d-disp);font-weight:700;font-size:19px;margin:4px 0 10px}
+.card .t i{font-style:normal;font-family:var(--d-mono);font-size:17px;margin-right:12px}
+.card .price{font-family:var(--d-disp);font-weight:700;font-size:26px;margin-bottom:10px}
+.card .d{color:var(--d-muted);font-size:14px;line-height:1.5}
+.card.g{border-color:rgba(61,214,126,.35);background:rgba(61,214,126,.06)}
+.card.g .t i,.card.g .price{color:var(--d-acc)}
+.card.y{border-color:rgba(232,199,101,.35);background:rgba(232,199,101,.06)}
+.card.y .t i,.card.y .price{color:var(--d-gold)}
+.card.r{border-color:rgba(229,116,138,.35);background:rgba(229,116,138,.06)}
+.card.r .t i,.card.r .price{color:var(--d-red)}
+.browse{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.browse select,.browse input{font-family:var(--d-mono);font-size:13px;background:var(--d-p2);color:var(--d-text);border:1px solid var(--d-line2);border-radius:6px;padding:9px 12px}
+.browse input{width:110px}
+.foot{color:var(--d-dim);font-size:14px;margin-top:28px}
+.foot .m{font-family:var(--d-mono);font-size:13px;color:var(--d-muted);margin-top:6px}
+@media (max-width:1100px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats>div:nth-child(3){border-left:0;padding-left:0}.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.stats{grid-template-columns:1fr}.stats>div{border-left:0!important;padding-left:0!important}.cards{grid-template-columns:1fr}.thead,.trow{grid-template-columns:110px 1fr 1fr}}
+</style>
+</head>
+<body class="ws">
+
+<div class="topbar">
+  <nav class="pill">
+    <a class="logo" href="index.html">FLIPP<b>ERZ</b></a>
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="activate.html">Activate</a>
+    <a class="link active" href="fuse.html">Fuse</a>
+    <a class="link" href="leverage.html">Leverage</a>
+    <a class="link" href="gacha.html">Gacha</a>
+    <a class="link" href="dashboard.html">My Deck</a>
+    <a class="link" href="docs.html">Docs</a>
+    <button class="connect" id="connectBtn" type="button">Connect wallet</button>
+  </nav>
+</div>
+
+<main>
+  <div class="notice" id="notice" hidden>
+    <div><b id="noticeHead">This Flipper has 1 free trait swap.</b> <span id="noticeBody" style="color:var(--d-muted)">A trait swap lets you choose which traits it keeps from the pieces it absorbed. Fusing earns one free swap. After that it costs 10,000 $FLIP, and so does buying a Flipper someone else fused.</span></div>
+    <div class="sp"></div>
+    <button class="btn gold" id="noticeBtn" type="button">Choose traits</button>
+  </div>
+
+  <div class="hero">
+    <div class="k" id="kicker">PICK WHICH TRAITS SURVIVE · RARITY NEVER CHANGES</div>
+    <h1>Fuse Workshop</h1>
+    <p>Choose which traits your fused Flipper keeps from the pieces it absorbed.</p>
+    <div class="browse" id="browse">
+      <span class="k" style="letter-spacing:.12em">Your fused Flipperz</span>
+      <select id="mine"><option value="">connect a wallet</option></select>
+      <span class="k" style="letter-spacing:.12em;margin-left:10px">or look at any</span>
+      <input id="anyId" type="text" inputmode="numeric" placeholder="token #">
+      <button class="btn" id="anyBtn" type="button">Open</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div><div class="k">Your swap</div><div class="v" id="stWindow" style="color:var(--d-acc)">—</div><div class="s" id="stWindowS">&nbsp;</div></div>
+    <div><div class="k">After that</div><div class="v" style="color:var(--d-gold)">10,000 $FLIP</div><div class="s">change as many traits as you like</div></div>
+    <div><div class="k">Selected</div><div class="v" id="stSel" style="color:var(--d-cyan)">0 traits</div><div class="s" id="stSelS">from absorbed pieces</div></div>
+    <div><div class="k">Rarity</div><div class="v" id="stRar">—</div><div class="s">never changes, born rarity is forever</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="art" id="art"><img id="artImg" alt="" src=""><span class="chip" id="chip">—</span><div class="busy">redrawing…</div></div>
+      <div class="idrow"><b id="idLabel">#—</b><span id="idInside"></span></div>
+      <div class="sub" id="idSub">&nbsp;</div>
+      <div class="hr"></div>
+      <div class="k">Preview</div>
+      <div class="pv" id="preview">Pick traits on the right. The picture redraws live.</div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div class="k" style="letter-spacing:.24em">Pick the traits to keep</div>
+        <div style="color:var(--d-dim);font-size:14px">change as many as you like at once</div>
+      </div>
+      <div class="look" id="look">
+        <span class="k">Look</span>
+        <button type="button" class="opt" id="lookSplit"><span class="dot"></span>Split half &amp; half</button>
+        <button type="button" class="opt" id="lookComp"><span class="dot"></span>Composed from traits</button>
+        <span class="hint" id="lookHint">the split is what every fused Flipper wears today</span>
+      </div>
+      <div class="look" id="halfRow">
+        <span class="k">Editing</span>
+        <button type="button" class="opt" id="halfLeft"><span class="dot"></span>Left half</button>
+        <button type="button" class="opt" id="halfRight"><span class="dot"></span>Right half</button>
+        <span class="hint" id="halfHint">pick a piece to start from, then change any trait</span>
+      </div>
+      <div class="look" id="baseRow" style="background:transparent">
+        <span class="k">Start from</span>
+        <span id="baseBtns"></span>
+        <span class="hint" id="baseHint"></span>
+      </div>
+      <div class="thead" id="thead"><span>TRAIT</span><span id="hSurv">— · SURVIVOR</span><span id="hAbs">— · ABSORBED</span></div>
+      <div id="rows" class="rows"></div>
+      <div class="applyrow">
+        <button class="btn p" id="applyBtn" type="button" disabled>Apply swap</button>
+        <div class="msg" id="applyMsg">one transaction · picture and traits update live</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="how">
+    <div class="hd"><span class="k">How it works</span></div>
+    <div class="cards">
+      <div class="card g"><div class="t"><i>1</i>New fuse</div><div class="price">FREE</div><div class="d">one free trait swap<br>included with the fuse</div></div>
+      <div class="card g"><div class="t"><i>2</i>Already fused</div><div class="price">FREE</div><div class="d">one free trait swap<br>waiting on this page</div></div>
+      <div class="card y"><div class="t"><i>3</i>After that</div><div class="price">10K $FLIP</div><div class="d">per swap<br>change any number of traits</div></div>
+      <div class="card r"><div class="t"><i>4</i>Bought a fused one</div><div class="price">10K $FLIP</div><div class="d">the look you bought stays<br>changing it costs a swap</div></div>
+    </div>
+    <div class="foot"><p style="margin:0 0 10px"><a href="fuse-feed.html" style="color:var(--d-acc)">Watch the Fuse Feed →</a> every fuse ever made, and how fusing works.</p>Traits can only come from the pieces this Flipper absorbed. Nothing is minted, nothing new enters the collection.<div class="m">flipperz.cards/fuse</div></div>
+  </div>
+</main>
+
+<script src="assets/contracts.js?v=140"></script>
+<script src="assets/wallet.js?v=100"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.stackersContracts;
+  var SLOTS = ['Background','Face','Clothing','Head','Hood Extra','Eyes','Glow','Mouth','Smoke','Runes','Neck','Earring'];
+  var $ = function (id) { return document.getElementById(id); };
+  var cur = null;          // {state, survivor, absorbed[]}
+  var WALLET = null;       // the connected address, or null
+  var busy = false;        // a swap is in flight: never send a second one
+  var touched = false;     // the holder has picked something: never load over it
+  // Read before anything else runs. An already-connected wallet fills its
+  // dropdown asynchronously, and if that got going while this was still false
+  // it would load its own first Flipper over the one the link asked for.
+  var DEEP_LINK_ID = (new URLSearchParams(location.search).get('id') || '').trim();
+  var DEEP_LINK = /^\d+$/.test(DEEP_LINK_ID);
+  // ?config=<n> opens the page on a particular look rather than the one the
+  // Flipper wears. Nothing is stored by it: it is a preview, so a holder can
+  // send someone "this is what mine could look like" and have them see it.
+  var DEEP_CONFIG = (new URLSearchParams(location.search).get('config') || '').trim();
+  // The config, mirrored: chunks 0..11 are the LEFT half (or the whole
+  // picture when composed), chunk 12 the look, chunks 13..24 the RIGHT half.
+  // Each half is a slot -> source map: 0 the survivor's, 1/2 an absorbed piece's.
+  var left = {}, right = {};
+  var composed = false;
+  var editing = 'left';
+  var COMPOSED = 1 << 24, RIGHT_SHIFT = 26;
+  var drawTimer = null;
+
+  function pack(map) {
+    // BigInt throughout, and not for tidiness.
+    //
+    // The config runs to bit 49. JavaScript's bitwise operators coerce both
+    // sides to a SIGNED 32-bit integer, so `left | (right << 26)` quietly threw
+    // away every right-half slot from Head onward and turned a Clothing pick
+    // into a NEGATIVE number. A holder would have burned 10,000 $FLIP, had the
+    // contract accept the truncated value, and got back a picture with nine
+    // right-half traits reset to the survivor -- or an unreadable wallet error
+    // from calldata built out of "-7c000000". The picker would still have shown
+    // their choices as selected, and the button would then have greyed out
+    // saying nothing had changed.
+    var c = 0n;
+    SLOTS.forEach(function (s, i) {
+      c |= (BigInt(map[s] || 0) & 3n) << BigInt(2 * i);
+    });
+    return c;
+  }
+  function unpack(bits) {
+    var b = BigInt(bits);
+    var m = {};
+    SLOTS.forEach(function (s, i) {
+      var v = Number((b >> BigInt(2 * i)) & 3n);
+      if (v) m[s] = v;
+    });
+    return m;
+  }
+  /// The config as a BigInt. Everything downstream -- the render URL, the
+  /// comparison against what is stored, and the transaction -- takes it as is.
+  function configOf() {
+    if (composed) return BigInt(COMPOSED) | pack(left);
+    if (isToday()) return 0n;
+    return pack(left) | (pack(right) << BigInt(RIGHT_SHIFT));
+  }
+  function allSource(map, src) {
+    return SLOTS.every(function (s) { return (map[s] || 0) === src; });
+  }
+  // the untouched picture: survivor left, first absorbed piece right
+  function isToday() {
+    return !composed && allSource(left, 0) && allSource(right, 1);
+  }
+  function startFrom(map, src) {
+    SLOTS.forEach(function (s) { delete map[s]; if (src) map[s] = src; });
+  }
+  function pieceList() { return [cur.survivor].concat(cur.absorbed); }
+
+  async function load(id) {
+    touched = false;
+    var r = await fetch('/api/swapped/' + id + '.json');
+    if (!r.ok) throw new Error('no such Flipper');
+    cur = await r.json();
+    // A 1/1 or a grail keeps hand made art and the workshop never redraws it.
+    // The picture comes back in THIS response, from the same place the
+    // metadata gets it. Fetching it separately meant two answers racing, and
+    // the hand made art appeared and was then replaced by the stitched fuse.
+    cur.fixedImage = cur.state.fixedImage || null;
+    var cfg = BigInt(cur.state.swapConfig || 0);
+    composed = (cfg & BigInt(COMPOSED)) !== 0n;
+    if (cfg === 0n) { left = {}; right = {}; startFrom(right, 1); }
+    else {
+      left = unpack(cfg & 0xFFFFFFn);
+      right = unpack((cfg >> BigInt(RIGHT_SHIFT)) & 0xFFFFFFn);
+    }
+    editing = 'left';
+    // a look asked for in the link, applied once, then forgotten
+    if (DEEP_CONFIG && /^\d+$/.test(DEEP_CONFIG)) {
+      var want = BigInt(DEEP_CONFIG);
+      DEEP_CONFIG = '';
+      composed = (want & BigInt(COMPOSED)) !== 0n;
+      left = unpack(want & 0xFFFFFFn);
+      right = unpack((want >> BigInt(RIGHT_SHIFT)) & 0xFFFFFFn);
+      touched = true;
+    }
+    paint();
+  }
+
+  function paint() {
+    var st = cur.state, sv = cur.survivor, ab = cur.absorbed;
+    $('idLabel').textContent = '#' + st.id;
+    $('chip').textContent = st.fused ? ('fused · ' + st.parts + ' parts') : 'not fused';
+    $('idSub').textContent = st.bespoke
+      ? 'hand made 1/1 · its picture is not drawn from traits, so the workshop leaves it alone'
+      : (sv.rarity || '—') + (ab.length ? ' · absorbed ' + ab.map(function (a) { return '#' + a.art; }).join(', ') : ' · fuse two or three to unlock the workshop');
+    $('stRar').textContent = sv.rarity || '—';
+
+    var live = st.workshopLive;
+    if (st.bespoke) {
+      $('stWindow').textContent = '—'; $('stWindowS').textContent = 'a 1/1 or grail keeps its hand made art';
+      $('notice').hidden = true;
+    } else if (!st.fused) {
+      $('stWindow').textContent = '—'; $('stWindowS').textContent = 'only a fused Flipper can swap';
+      $('notice').hidden = true;
+    } else if (!live) {
+      $('stWindow').textContent = 'soon'; $('stWindowS').textContent = 'workshop contract not live yet';
+      $('notice').hidden = true;
+    } else {
+      $('stWindow').textContent = st.freeWindow ? '1 free' : '10,000 $FLIP';
+      $('stWindowS').textContent = st.freeWindow ? 'already used yours? then it is 10,000' : 'the free swap has been used';
+      $('notice').hidden = !st.freeWindow;
+    }
+
+    // the look, the half being edited, and the piece to start that half from
+    var show = st.swappable ? '' : 'none';
+    $('look').style.display = show;
+    $('halfRow').style.display = (st.swappable && !composed) ? '' : 'none';
+    $('baseRow').style.display = show;
+    $('lookSplit').className = 'opt' + (composed ? '' : ' on');
+    $('lookComp').className = 'opt' + (composed ? ' on' : '');
+    $('lookHint').textContent = composed ? 'one picture, mixed from any of the pieces' : 'each half mixed from any of the pieces';
+    $('halfLeft').className = 'opt' + (editing === 'left' ? ' on' : '');
+    $('halfRight').className = 'opt' + (editing === 'right' ? ' on' : '');
+    var map = (composed || editing === 'left') ? left : right;
+
+    var bb = $('baseBtns'); bb.innerHTML = '';
+    pieceList().forEach(function (p, i) {
+      var b = document.createElement('button'); b.type = 'button';
+      b.className = 'opt' + (allSource(map, i) ? ' on' : '');
+      b.innerHTML = '<span class="dot"></span>#' + p.art + (i === 0 ? ' survivor' : ' absorbed');
+      b.onclick = function () { touched = true; startFrom(map, i); paint(); };
+      bb.appendChild(b); bb.appendChild(document.createTextNode(' '));
+    });
+    $('baseHint').textContent = pieceList().some(function (p, i) { return allSource(map, i); })
+      ? 'whole piece, untouched' : 'a mix';
+
+    // headers: one column per piece
+    $('hSurv').textContent = '#' + sv.art + ' · SURVIVOR';
+    $('hAbs').textContent = (ab.length ? ab.map(function (a) { return '#' + a.art; }).join(' / ') : '—') + ' · ABSORBED';
+
+    // the whole table greys out and stops responding when nothing can be
+    // chosen, instead of offering options that quietly do nothing
+    $('rows').className = 'rows' + (st.swappable ? '' : ' off');
+    var rows = $('rows'); rows.innerHTML = '';
+    SLOTS.forEach(function (slot) {
+      var any = sv.traits[slot] || ab.some(function (a) { return a.traits[slot]; });
+      if (!any) return;
+      var row = document.createElement('div'); row.className = 'trow';
+      var n = document.createElement('div'); n.className = 'n'; n.textContent = slot; row.appendChild(n);
+      row.appendChild(opt(map, slot, 0, sv.traits[slot]));
+      var cell = document.createElement('div');
+      ab.forEach(function (a, i) { cell.appendChild(opt(map, slot, i + 1, a.traits[slot])); cell.appendChild(document.createTextNode(' ')); });
+      row.appendChild(cell);
+      rows.appendChild(row);
+    });
+    countSel();
+    draw();
+  }
+
+  function opt(map, slot, src, val) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.className = 'opt' + ((map[slot] || 0) === src ? ' on' : '') + (val ? '' : ' none');
+    b.innerHTML = '<span class="dot"></span>' + (val ? val : 'none');
+    b.onclick = function () {
+      if (!cur.state.swappable) return;
+      touched = true;
+      if (src === 0) delete map[slot]; else map[slot] = src;
+      paint();
+    };
+    return b;
+  }
+
+  function describe(map) {
+    var ps = pieceList();
+    for (var i = 0; i < ps.length; i++) if (allSource(map, i)) return '#' + ps[i].art + (i ? '' : ' (survivor)');
+    // Name the base piece and only what differs from it. Listing all twelve
+    // slots one by one read as a wall of "#611, #611, #611" when a half was
+    // one whole piece with a single trait changed.
+    var counts = {};
+    SLOTS.forEach(function (s) { var v = map[s] || 0; counts[v] = (counts[v] || 0) + 1; });
+    var base = 0, best = -1;
+    Object.keys(counts).forEach(function (k) { if (counts[k] > best) { best = counts[k]; base = Number(k); } });
+    var diffs = SLOTS.filter(function (s) { return (map[s] || 0) !== base; });
+    if (!diffs.length) return '#' + ps[base].art + (base ? '' : ' (survivor)');
+    return '#' + ps[base].art + ' with ' + diffs.map(function (s) {
+      return s.toLowerCase() + ' from #' + ps[map[s] || 0].art;
+    }).join(', ');
+  }
+
+  function countSel() {
+    var st = cur.state;
+    var nL = SLOTS.filter(function (s) { return left[s]; }).length;
+    var nR = SLOTS.filter(function (s) { return right[s]; }).length;
+    if (composed) {
+      $('stSel').textContent = nL + (nL === 1 ? ' trait' : ' traits');
+      $('stSelS').textContent = 'taken from absorbed pieces';
+      $('preview').textContent = nL ? 'one picture: ' + describe(left) : "One clean picture of the survivor’s own traits. Take any trait from the pieces on the right.";
+    } else {
+      $('stSel').textContent = isToday() ? 'split' : 'split, mixed';
+      $('stSelS').textContent = isToday() ? 'half & half, as today' : 'left and right chosen by you';
+      $('preview').textContent = isToday()
+        ? 'The split as today: the survivor on the left, the first absorbed piece on the right. Pick a half above and change anything.'
+        : 'Left half: ' + describe(left) + '.  Right half: ' + describe(right) + '.';
+    }
+    // What the button can do right now, and why not when it cannot. Every
+    // refusal says which thing is missing rather than sitting there greyed out.
+    var changed = String(st.swapConfig || 0) !== String(configOf());
+    var mineNow = !!WALLET && !!st.owner && WALLET.toLowerCase() === String(st.owner).toLowerCase();
+    var why = '';
+    if (!st.workshopLive) why = 'preview only until the workshop contract goes live';
+    else if (!st.swappable) why = st.bespoke ? 'hand made pieces keep their art' : 'only a fused Flipper can swap';
+    else if (!WALLET) why = 'connect the wallet that owns it';
+    else if (wrongChain()) why = 'switch your wallet to Robinhood Chain';
+    else if (!mineNow) why = 'this Flipper is in another wallet';
+    else if (!changed) why = 'nothing changed yet: pick a trait above';
+    else why = st.freeWindow
+      ? 'your free trait swap · one transaction'
+      : 'burns 10,000 $FLIP · one approval, then one transaction';
+
+    if (!busy) {
+      $('applyBtn').disabled = !(st.workshopLive && st.swappable && mineNow && changed && !wrongChain());
+      $('applyBtn').textContent = !st.swappable
+        ? 'Apply swap'
+        : (st.workshopLive
+            ? ('Apply swap · ' + (st.freeWindow ? 'FREE' : '10,000 $FLIP'))
+            : 'Apply swap · coming soon');
+      $('applyMsg').textContent = why;
+    }
+  }
+
+  // A message the holder needs to read must survive the repaint that follows.
+  //
+  // paint() rewrites applyMsg with the generic reason the button is in the
+  // state it is in. That used to run at the end of every swap and wipe the
+  // outcome: after a successful 10,000 $FLIP burn the chain had been re-read,
+  // so nothing had "changed" any more, and the line the holder was left with
+  // was "nothing changed yet: pick a trait above".
+  var sticky = '';
+  function say(msg, keep) { sticky = keep ? msg : ''; $('applyMsg').textContent = msg; }
+
+  /// Is the wallet on Robinhood Chain? Reads still work on the wrong network,
+  /// because they fall through to our own RPC, so the page paints perfectly
+  /// and only the transaction fails. Ask before enabling the button.
+  function wrongChain() {
+    try {
+      var w = window.stackersWallet;
+      if (w && typeof w.wrongNetwork === 'function') return !!w.wrongNetwork();
+      var st = w && w.get ? w.get() : null;
+      if (st && st.chainId) return Number(st.chainId) !== 4663;
+    } catch (e) {}
+    return false;
+  }
+
+  /// Pull something readable out of whatever the wallet threw.
+  function reason(e) {
+    var m = '';
+    try {
+      m = String((e && (e.message || (e.data && (e.data.message || (e.data.data && e.data.data)))) ) || e);
+      // wallets bury the revert data a few layers down
+      var d = e && e.data;
+      var hex = (d && (d.data || (d.originalError && d.originalError.data))) || '';
+      if (typeof hex === 'string' && hex.indexOf('0x') === 0) m += ' ' + hex;
+    } catch (x) { m = String(e); }
+    var code = e && (e.code || (e.data && e.data.code));
+    if (code === 4001 || code === 'ACTION_REJECTED') return 'cancelled';
+    if (/user rejected|user denied|denied by|disapproved|rejected the request/i.test(m)) return 'cancelled';
+    if (/0x07cc321c|BadConfig/i.test(m)) return 'that look is not valid for this Flipper';
+    if (/0x30cd7471|NotOwner/i.test(m)) return 'this Flipper is in another wallet now';
+    if (/0xe4cc32a3|NotFused/i.test(m)) return 'only a fused Flipper can swap';
+    if (/insufficient|exceeds balance|exceeds allowance/i.test(m)) return 'not enough $FLIP for the burn';
+    return 'could not apply: ' + m.slice(0, 140);
+  }
+
+  /// Store the chosen look on chain.
+  ///
+  /// Two things can be asked of the wallet: an approval so the contract may
+  /// take the 10,000 $FLIP, and the swap itself. A free window needs neither,
+  /// so a holder using theirs sees exactly one prompt.
+  ///
+  /// Everything that decides what to ask for is re-read from the chain first.
+  /// A Flipper can be sold, fused again, or have its window spent in another
+  /// tab while this page sits open, and acting on what was true at page load
+  /// is how someone pays for a look they did not get.
+  async function apply() {
+    if (busy || !cur || !WALLET) return;
+    var st = cur.state, cfg = configOf();
+    busy = true;
+    $('applyBtn').disabled = true;
+    var applied = false;
+    try {
+      if (wrongChain()) { say('switch your wallet to Robinhood Chain first', true); return; }
+
+      say('checking...');
+      var cost = await C.swapCost(st.id, WALLET);
+      if (!cost.workshopLive) { say('the workshop is not live yet', true); return; }
+      var fresh = cost.state;
+
+      if (fresh.owner && fresh.owner.toLowerCase() !== WALLET.toLowerCase()) {
+        say('this Flipper is in another wallet now', true);
+        await load(st.id);
+        return;
+      }
+      if (String(fresh.config) === String(cfg)) {
+        say('this Flipper already wears that look', true);
+        return;
+      }
+      if (cost.unknown) {
+        say('could not read the chain just now, try again in a moment', true);
+        return;
+      }
+
+      if (!cost.free) {
+        if (!cost.enough) { say('not enough $FLIP: a swap costs 10,000', true); return; }
+        if (!cost.approved) {
+          $('applyBtn').textContent = 'Approve in wallet...';
+          say('one approval, so the contract can take the 10,000');
+          var ah = await C.approveStack(WALLET, cost.needWei);
+          $('applyBtn').textContent = 'Approving...';
+          // confirmTx, not waitForTx: a receipt is not a success. A reverted
+          // approval would otherwise be followed straight by a swap that
+          // cannot pay, and the holder told they were short of $FLIP.
+          await C.confirmTx(ah);
+        }
+      }
+
+      $('applyBtn').textContent = 'Confirm in wallet...';
+      say(cost.free ? 'using your free trait swap' : 'burning 10,000 $FLIP');
+      var h = await C.applySwap(st.id, cfg, WALLET);
+      $('applyBtn').textContent = 'Applying...';
+      say('waiting for the chain');
+      await C.confirmTx(h);
+      applied = true;
+      say('done · your Flipper wears this look now. Marketplaces can take a few minutes to catch up.', true);
+    } catch (e) {
+      // Anything thrown AFTER the swap confirmed belongs to the reload, not to
+      // the swap: saying "could not apply" over a swap that did apply sends
+      // people back to press the button a second time.
+      if (applied) say('applied · the page could not refresh itself, reload to see it', true);
+      else say(reason(e), true);
+    } finally {
+      busy = false;
+      if (applied) {
+        try { await load(cur.state.id); } catch (e2) {}
+      }
+      if (cur) paint();
+      if (sticky) $('applyMsg').textContent = sticky;
+    }
+  }
+
+  function draw() {
+    clearTimeout(drawTimer);
+    $('art').classList.add('loading');
+    drawTimer = setTimeout(function () {
+      var cfg = configOf();
+      var url;
+      if (cur.fixedImage) url = cur.fixedImage;
+      else if (cur.state.fused && isToday()) url = '/api/fused/' + cur.state.id + '.png';
+      // compare as strings: cfg is a BigInt and the stored one arrives as a
+      // number, and `!==` between the two is always true
+      else if (String(cfg) !== String(cur.state.swapConfig || 0)) {
+        url = '/api/swapped/' + cur.state.id + '.png?config=' + cfg.toString();
+      } else {
+        url = '/api/swapped/' + cur.state.id + '.png?v=' + (cur.state.swapCount || 0);
+      }
+      var img = new Image();
+      img.onload = function () { $('artImg').src = url; $('art').classList.remove('loading'); };
+      img.onerror = function () { $('art').classList.remove('loading'); };
+      img.src = url;
+    }, 120);
+  }
+
+  async function mine(addr) {
+    var sel = $('mine'); sel.innerHTML = '<option value="">reading…</option>';
+    try {
+      var ids = await C.tokensOf(addr);
+      // parts for each id, one batched read: fused Flipperz are the only ones
+      // the workshop can do anything with
+      var rows = [];
+      for (var i = 0; i < ids.length; i++) {
+        try {
+          var r = await fetch('/api/swapped/' + ids[i] + '.json');
+          var j = await r.json();
+          rows.push({ id: ids[i], parts: j.state.parts, swappable: !!j.state.swappable });
+        } catch (e) { rows.push({ id: ids[i], parts: 0, swappable: false }); }
+      }
+      var fused = rows.filter(function (t) { return (t.parts || 0) > 1; });
+      sel.innerHTML = fused.length ? '' : '<option value="">no fused Flipperz in this wallet</option>';
+      fused.forEach(function (t) {
+        var o = document.createElement('option');
+        o.value = t.id;
+        // say which ones the workshop cannot touch, rather than letting
+        // someone pick one and find half the page missing
+        o.textContent = '#' + t.id + ' · ' + t.parts + ' parts' + (t.swappable ? '' : ' · hand made, cannot swap');
+        sel.appendChild(o);
+      });
+      // Only choose FOR the holder when they have not chosen themselves.
+      // Connecting a wallet, switching account or switching network all land
+      // here, and each one used to discard a deep link and every trait picked
+      // so far.
+      if (fused.length && !DEEP_LINK && !touched) {
+        var already = cur && fused.some(function (t) { return String(t.id) === String(cur.state.id); });
+        // Open one the workshop can actually work on. Picking the lowest id
+        // meant a holder whose first fused Flipper is a 1/1 or a grail landed
+        // on a page with the look and trait controls hidden, which reads as
+        // the page being broken rather than as that Flipper being special.
+        var usable = fused.filter(function (t) { return t.swappable; });
+        if (!already) load((usable[0] || fused[0]).id);
+      }
+      if (cur) sel.value = String(cur.state.id);
+    } catch (e) { sel.innerHTML = '<option value="">could not read wallet</option>'; }
+  }
+
+  // the split starts from today's picture (every slot from the first absorbed
+  // piece); composing starts from the survivor's own traits
+  $('lookSplit').onclick = function () { if (!cur || !cur.state.swappable) return; touched = true; composed = false; left = {}; right = {}; startFrom(right, 1); editing = 'left'; paint(); };
+  $('lookComp').onclick = function () { if (!cur || !cur.state.swappable) return; touched = true; composed = true; left = {}; paint(); };
+  $('halfLeft').onclick = function () { editing = 'left'; paint(); };
+  $('halfRight').onclick = function () { editing = 'right'; paint(); };
+  $('mine').onchange = function () { if (this.value) load(this.value); };
+  $('anyBtn').onclick = function () { var v = $('anyId').value.trim(); if (/^\d+$/.test(v)) load(v).catch(function () { $('idSub').textContent = 'no such Flipper'; }); };
+  $('anyId').onkeydown = function (e) { if (e.key === 'Enter') $('anyBtn').click(); };
+  $('applyBtn').onclick = apply;
+  $('noticeBtn').onclick = function () { window.scrollTo({ top: $('rows').getBoundingClientRect().top + window.scrollY - 120, behavior: 'smooth' }); };
+
+  // wallet
+  // Filling the wallet's own dropdown must never replace what is on screen.
+  //
+  // The wallet event fires on connect, on account restore, on accountsChanged
+  // and on chainChanged. mine() used to load the first fused Flipper it found,
+  // which threw away a deep link and, worse, every trait a holder had picked --
+  // including when they switched network at the page's own prompting.
+  document.addEventListener('wallet', function (ev) {
+    var w = ev.detail;
+    WALLET = (w && w.addr) ? w.addr : null;
+    if (WALLET) mine(WALLET);
+    if (cur) paint();
+  });
+  if (window.stackersWallet) {
+    var w0 = window.stackersWallet.get();
+    if (w0 && w0.addr) { WALLET = w0.addr; mine(WALLET); }
+  }
+  // a deep link, or a sensible default so the page is never empty
+  load(DEEP_LINK ? DEEP_LINK_ID : '2').catch(function () {
+    $('idSub').textContent = 'could not load that Flipper';
+  });
+})();
+</script>
+</body>
+</html>

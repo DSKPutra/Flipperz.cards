@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Docs | Flipperz</title>
+<meta name="description" content="Everything about Flipperz: minting, activating, earning, fusing, fees, and contracts.">
+<meta property="og:title" content="Docs | Flipperz">
+<meta property="og:description" content="Everything about Flipperz: minting, activating, earning, fusing, fees, and contracts.">
+<meta property="og:image" content="https://flipperz.cards/img/social_card.png">
+<meta property="og:url" content="https://flipperz.cards/docs.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://flipperz.cards/img/social_card.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=82">
+</head>
+<body>
+
+<div class="topbar">
+  <nav class="pill">
+    <a class="logo" href="index.html">FLIPP<b>ERZ</b></a>
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="activate.html">Activate</a>
+    <a class="link" href="fuse.html">Fuse</a>
+    <a class="link" href="gacha.html">Gacha</a>
+    <a class="link" href="leverage.html">Leverage</a>
+    <a class="link" href="dashboard.html">My Deck</a>
+    <a class="link active" href="docs.html">Docs</a>
+    <button class="connect">Connect wallet</button>
+  </nav>
+</div>
+
+<div class="pagehead wrap">
+  <div class="kicker">EVERYTHING, PLAINLY</div>
+  <h1>Docs</h1>
+</div>
+<div class="paperdocs">
+<main class="wrap">
+  <div class="docs">
+    <nav aria-label="Docs sections">
+      <a href="#what">What is Flipperz</a>
+      <a href="#mint">Mint &amp; activate</a>
+      <a href="#earning">Earning</a>
+      <a href="#reveal">Your piece &amp; the reveal</a>
+      <a href="#fusing">Fusing</a>
+      <a href="#reforge">Reforge</a>
+      <a href="#staking">Staking</a>
+      <a href="#vault">Vault</a>
+      <a href="#leverage">Leverage</a>
+      <a href="#gacha">The Gacha</a>
+      <a href="#fees">Fees &amp; money</a>
+      <a href="#contracts">Contracts</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div>
+      <h2 id="what">What is Flipperz</h2>
+      <p>Flipperz is a 3,000-piece voxel NFT collection on Robinhood Chain (chain id 4663), tied to the $FLIP token launched on Pons. An activated Flipper automatically collects the assets you choose every hour, paid for by $FLIP trading fees. Those assets build up inside the NFT itself, and travel with it if you sell. There are sixteen options in two groups. Stocks: eleven tokenized stocks (AAPLx, MSFTx, NVDAx, AMZNx, GOOGLx, METAx, TSLAx, PLTRx, AMDx, GMEx, SPCXx) and USDG for a stable payout. Pons ecosystem: PONS, $FLIP, HMM and YOLO. Any coin on Robinhood Chain with a real pool can be added. $FLIP is never handed out by the project: it is a burn token, spent to activate, upgrade, fuse and reforge. If you pick it, your Flipper buys it on the market like any other asset. Ten hand made one of a kind pieces exist inside the 3,000.</p>
+      <p>The site is also a trading desk: the <a href="leverage.html">Leverage page</a> lets you long or short those same stocks with leverage, powered by Lighter, with zero fees from Flipperz. And <a href="dashboard.html">My Deck</a> shows everything in one place: your Flipperz, what they are holding, your earnings and your positions.</p>
+
+      <h2 id="mint">Buying &amp; activate</h2>
+      <p><b>Minting is finished.</b> All 3,000 were minted at 0.0025 ETH and the
+      mint is closed for good. The only way in now is the secondary market, on
+      <a href="https://opensea.io/collection/flipperz" target="_blank" rel="noopener">OpenSea</a>.
+      Supply only falls from here, because fusing destroys the Flipperz it absorbs.</p>
+      <ul>
+        <li><b>Buy:</b> pick one up on the secondary market. It is yours but asleep, and earns nothing yet.</li>
+        <li><b>Activate:</b> burn 25,000 $FLIP. It now earns at tier 1×.</li>
+        <li><b>Choose your stocks:</b> pick up to three. Until you do, a Flipper is paid in USDG by default.</li>
+      </ul>
+      <p>Activation is personal. When a Flipper is sold it goes back to sleep, and the new owner burns 25,000 $FLIP to wake it. The tier and fuse bonus never reset. The only tokens that ever leave your wallet are the ones you burn in a transaction you sign yourself.</p>
+      <p><b>Moving a Flipper to another wallet of yours</b> is free and it stays awake: use <b>Transfer</b> on My Deck. It keeps its picks, tier, vault and earnings history. <b>This is the only way to move a Flipper and keep it active.</b> Sending it from your wallet app or any other site counts as a sale: it goes to sleep, its history resets, and waking it again costs 25,000 $FLIP.</p>
+      <p><b>Cold wallets.</b> Move your Flipperz to a cold wallet with Transfer and keep using the site from the wallet you sent them from. My Deck shows them there, tagged with the wallet they sit in, with their earnings, vault and picks. Payouts go to the Flipper itself, so nothing changes for earning. Only claiming and changing picks need the wallet that holds them: connect it for that, sign, and you are done. It also counts for Discord roles: verify the sending wallet and the moved Flipperz are included.</p>
+
+      <h2 id="earning">Earning: rounds, tables and tiers</h2>
+      <p><b>Rounds are hourly.</b> Each round, the fee pot is divided across all listed assets based on every Flipper's split and tier. Crediting happens every hour and you never claim it. Buying is separate: once an asset's pot reaches the minimum trade size, a bot buys it and puts it in your Flipper's vault, or straight in your wallet if you have chosen that instead. That minimum is 0.00001 ETH and the engine's owner can change it. It can never take your credit: anything under the minimum rolls into the next round, so small balances build up rather than being lost.</p>
+      <p><b>Your split decides what you collect, not how much.</b> Pick up to three assets and give each a share of your hourly earnings. Choosing USDG means a stable dollar payout. Until you pick, a fresh activation defaults to USDG. Two Flipperz at the same tier are credited the same value whatever they picked; what it is worth afterwards depends on the assets you chose and the price they filled at. You can change your split whenever you like; it applies from the next round.</p>
+      <p><b>Your Flipper must be active before a round starts to earn it.</b> No payout sniping, no collect-and-run.</p>
+      <table>
+        <tr><th>Tier</th><th>Total $FLIP burned</th></tr>
+        <tr><td>1× (active)</td><td>25,000</td></tr>
+        <tr><td>1.4×</td><td>75,000</td></tr>
+        <tr><td>1.9×</td><td>150,000</td></tr>
+        <tr><td>2.5×</td><td>300,000</td></tr>
+        <tr><td>3.5×</td><td>850,000</td></tr>
+      </table>
+      <p>Burns are cumulative and permanent. The tier stays with the NFT forever, including when it is sold.</p>
+      <p><b>The bot cannot touch prices.</b> The contract works out the minimum acceptable output itself. For stocks that is the pool's own 30 minute average, at most 3% below it. For the Pons ecosystem coins it is the price read seconds before the buy, at most 10% below, so the buy goes through every hour whatever the market is doing. Anything worse reverts and the money rolls forward to the next round. A broken bot can only delay a round. It can never take from one.</p>
+      <p><b>Every hour, on the hour, at the market price.</b> The engine does not wait for a better price, hold back on a pump or step in on a dip. What your Flipper earned this hour buys what you picked at what it costs this hour, the same as it always has.</p>
+
+      <h2 id="reveal">How your piece is chosen, and the reveal</h2>
+      <p>Your piece is drawn inside your own mint transaction and shows the moment it confirms. No waiting, no second step. The draw takes one piece out of the pieces nobody has claimed yet, so all 3,000 are handed out exactly once and none twice. We do not pick, hold back, or reserve anything: the one token minted before launch was for setting up the marketplace page, and it drew like any other.</p>
+      <p>There is no waiting and no reveal day. Your Flipper shows its real artwork and its real traits from the moment the mint confirms, on this site and on OpenSea.</p>
+      <p>Minting was open to wallets only. A contract could otherwise have minted and cancelled itself unless it drew a grail, which would have let a bot fish for the rare pieces. That path was closed throughout.</p>
+
+      <h2 id="fusing">Fusing</h2>
+      <p>Merge two or three of your Flipperz into one. Their tier weights add together, with a 20% bonus for two and a 30% bonus for three. Fusing burns 50,000 $FLIP, then 100,000 more for a third. Absorbed Flipperz are destroyed permanently, so the supply only falls.</p>
+      <p><b>Tier and Multiplier on OpenSea.</b> For a normal Flipper they are the same thing said two ways: Tier is the name (Bronze, Silver, Gold, Diamond) and Multiplier is its number (1.4, 1.9, 2.5, 3.5). A fused Flipper is where they differ. Tier still names the survivor's own rung, but Multiplier is everything it earns at: its own tier plus the tiers of the Flipperz fused into it, times the bonus. Three Diamonds fused earn at 13.65x. So a Multiplier above 3.5 always means a fused Flipper.</p>
+      <p>Being straight about the trade: because the bonus adds weight, the fused Flipper earns more than its parents did combined, and every other Flipper's share of each round goes down very slightly. You gain, everyone else pays a little for it. What fusing does for the collection is shrink it.</p>
+      <p>The survivor is stitched from its parents. Half the body comes from each, joined down the middle by gold stitching, with one eye from each parent and a gold mark on the chest carrying a gem in each parent's colour. A third parent gilds it: the seam goes solid gold and a third gem is set. The Flipper you picked first is the survivor: it keeps its side, its background, its number, its traits and its rarity. The others' traits and rarity do not carry over; their tier weight, their vault and one eye each do. Pick the one whose traits you want to keep first. The art updates here straight away; OpenSea refreshes on its own schedule, so it can take a little longer to show there.</p>
+      <p>Because the picture is stitched from the exact pair that fused, no two fused Flipperz look alike, and no minted one can ever look like any of them.</p>
+      <p>The vault comes with it. Everything the absorbed Flipperz had banked in the current vault moves into the survivor, so nothing earned since the engine upgrade is left behind on a burned token.</p>
+      <p><b>The one exception, and it matters.</b> Earnings from before the 17 August engine upgrade sit in the earlier vault, and that vault cannot be told about a fuse: the NFT reports a fuse to the engine it was deployed against, which is the retired first one. Once a token is burned, nobody can claim what it held there, us included. So claim an older balance before you fuse that Flipper into another. My Deck now does that for you: if a Flipper you are absorbing still holds anything from before the upgrade, it is claimed to your wallet first and the fuse waits. Ninety-one Flipperz lost holdings this way before the check existed, and every one of them is being made good.</p>
+
+      <h2 id="reforge">Reforge</h2>
+      <p>The parts a fused Flipper absorbed keep whatever tier they had when they went in. Reforge is the ladder for those: burn $FLIP to raise the absorbed parts, up to Top Tier, priced on the same table as upgrading. Two plain parts to Top Tier costs 2 × (850,000 − 25,000) = 1,650,000, exactly what upgrading them before the fuse would have. Paying in stages never costs more than one jump.</p>
+      <p>The survivor's own tier still upgrades on the Activate page as before, and only costs the difference from what that Flipper has already burned for itself. Reforge is Step 4 on the same page, and only shows for fused Flipperz. The extra weight is paid the ordinary way, as more of what you picked every hour; nothing is paid on the side.</p>
+
+      <h2 id="staking">Staking $FLIP</h2>
+      <p>Lock $FLIP and everything your Flipperz earn gets a bonus on top. The tiers, in whole $FLIP: <b>100k +5%</b>, <b>250k +10%</b>, <b>500k +15%</b>, <b>1.5M +20%</b>, <b>2.5M +25%</b>. Unstake any time, no fee, no cooldown. The cap sits below fusion's +30% on purpose: a permanent burn always beats a reversible lock.</p>
+      <p><b>The stake alone earns nothing.</b> The bonus multiplies what your active Flipperz earn; a wallet with a stake and no active Flipper gets no bonus. By default it spreads across every active Flipper in the wallet; on My Deck you can focus the whole bonus on one.</p>
+      <p><b>How it is paid.</b> The engine contract itself pays by Flipper weight and reforge only. The staking bonus is applied one step earlier, at each sweep: the keeper adds every staker's bonus weight to the engine's total, splits the hour's fees proportionally, and forwards the engine's share for the normal hourly payout. Each staker's bonus is then <b>bought as the assets their Flipperz have picked</b>, through the same routes and price floors the engine uses, and sent <b>straight to their wallet</b>. A 1.4x Flipper on PONS with a 15% stake gets its extra 15% as PONS. Same money and the same maths as the fuse bonus, no new money: a staker's gain is everyone else's slight dilution. It arrives in your wallet at :50 each hour rather than inside the Flipper's vault, so it never mixes with what your Flipperz hold. Where an asset cannot be bought that hour the bonus for it is sent as ETH instead.</p>
+      <p><b>Timing.</b> A stake counts from the round after it was made or topped up, so nobody can stake at :29 and collect at :30. Topping up resets that clock for the whole stake: at most one hour lost on the amount added.</p>
+      <p><b>What the contract can and cannot do.</b> The staking contract only holds and returns your $FLIP; it has no owner and never touches ETH. If everything else disappeared, unstake() still works. The bonus payment is a keeper action, not a contract guarantee, and it is visible on chain as the transfers from the sweep wallet each hour.</p>
+
+      <h2 id="vault">The vault</h2>
+      <p><b>Your stocks build up inside the NFT.</b> Every hour, what your Flipper earns goes into that Flipper rather than your wallet. It stays there until you take it out, and there is no deadline.</p>
+      <p><b>It belongs to the token, not to you.</b> The balance is held against the token number, so if you sell the Flipper the stocks inside go with it. That is the point: a Flipper holding $340 of stock is worth at least $340 to whoever buys it next, and before you buy one on a marketplace, check its live sheet at flipperz.cards/api/stacker/NUMBER.json, because marketplaces cache the picture and a seller can claim the vault after listing. What a Flipper earned for a previous owner is theirs, not yours: My Deck counts your total earned from the moment each Flipper came to your wallet, while whatever was still in its vault when you bought it is yours to claim.</p>
+      <p><b>Two vaults, one card.</b> The engine was upgraded on 17 August 2026. Anything earned before that sits in the previous vault; anything since sits in the current one. My Deck shows both on the same lines and one claim empties both. Nothing was moved and nothing was lost.</p>
+      <p><b>There is no fee to take it out.</b> There is no setting anywhere in the contract that could add one later, either. You pay the gas to claim, which is about a cent, and that goes to the chain rather than to us. Your money never depends on our server being up: claiming is a call to the vault that anybody can make for their own Flipper.</p>
+      <p><b>You can turn it off.</b> Switch any Flipper to pay straight to your wallet every hour instead, and switch it back whenever. Vaulting is simply the default.</p>
+      <p><b>Nobody can touch what is in there but you.</b> Only the wallet holding a token can move what that token holds, and it can only ever move to that same wallet. Not us, not the keeper, not the deployer. The contract has no owner, no pause, no upgrade and no recovery hatch, which also means anything sent to it by mistake is stuck for good.</p>
+
+      <h2 id="leverage">Leverage: the trading desk</h2>
+      <p>The <a href="leverage.html">Leverage page</a> lets you long or short the same stocks your Flipper earns, with leverage, straight from this site. The markets are perp contracts that track each stock's price, plus crypto. Prices on the page are live.</p>
+      <p><b>Powered by Lighter.</b> Trades execute on Lighter, the perps exchange, not on Flipperz contracts. Flipperz adds no fee to any trade. Lighter currently charges no trading fee on these markets; perp positions still pay or receive funding, and Lighter sets its own terms.</p>
+      <p><b>Nothing custodial.</b> Your margin sits in your own Lighter trading account, created automatically by your first deposit. Flipperz never holds your funds, your keys, or your positions. Every order is signed by you, and you can use Lighter directly without our site at any time.</p>
+      <p><b>The earnings bridge.</b> Point your split at USDG and your Flipper earns trading margin every hour. One tap moves your earnings into your trading account. An automatic version is planned after launch.</p>
+      <p><b>The honest part.</b> Leverage can lose you everything you put in, fast. A liquidation closes your position and your margin is gone. This is a separate protocol we do not control, and nothing about it is guaranteed. Trade only what you can afford to lose.</p>
+
+      <h2 id="gacha">The Gacha: real graded cards</h2>
+      <p>The <a href="gacha.html">Gacha page</a> lets you spend your USDG earnings on packs of real graded trading cards. Pokemon and One Piece slabs, graded by PSA, CGC and Beckett, vaulted and insured. Packs are $25, $50 and $100. Every spin wins a card; the odds and the machine's live inventory are shown on the page before you spin.</p>
+      <p><b>Powered by Collector Crypt.</b> The cards are real assets in Collector Crypt's insured vault. When you spin, your USDG is converted and buys the pack at source in seconds; nothing is simulated and there is no house inventory. You draw from the same machines as everyone else.</p>
+      <p><b>Every card gives you three choices.</b> <i>Sell it back</i> within 72 hours and the buyback lands in your wallet as USDG, paid from Collector Crypt's own buyback, typically 85 to 90% of insured value. <i>Keep it</i> and it stays vaulted, with the card shown in My Deck. Or <i>claim the NFT</i>: give a Solana wallet address, sign, and the real Collector Crypt NFT is sent to it. From there you can list it on the Collector Crypt marketplace, hold it, or redeem the physical card for shipping through them.</p>
+      <p><b>What you hold on this chain is a mirror.</b> The original card NFT lives on Solana, where the vault is. Winning mints you a mirror card on Robinhood Chain with the same image and the same insured value. It acts as your claim ticket. Selling back or claiming hands the ticket in; the mirror is burned so a card can never be counted twice.</p>
+      <p><b>Pool Pulse tells you when to spin.</b> The machine holds a real pool of cards: spins take them out, restocks load new ones in, so what the machine is worth changes all day. Pool Pulse compares the value sitting in each machine against the pack price, refreshed every few minutes. Orange means the machine is loaded and it is a good moment. Yellow means normal. Blue means the best cards just left and patient spinners wait for the refill. It reads the same public machine data anyone can check; it never changes your odds, it just tells you what is inside right now.</p>
+      <p><b>The honest part.</b> Card values are the insured values reported by the vault, and the sell-back rate is set upstream by Collector Crypt, not by us. A pack can pull a card worth less than the pack cost. Spin with earnings you are happy to play with.</p>
+
+      <h2 id="fees">Fees &amp; where the money goes</h2>
+      <table>
+        <tr><th>Flow</th><th>Split</th></tr>
+        <tr><td>Trading fees (WETH side)</td><td>80% buys tokenized stock for holders, automatically</td></tr>
+        
+        <tr><td>Mint <span style="color:var(--muted)">(closed)</span></td><td>0.0025 ETH → treasury, while it was open</td></tr>
+        <tr><td>Resale royalty</td><td>5%, declared on chain through ERC-2981. Marketplaces that honour the standard pay it; the contract cannot force one that does not</td></tr>
+      </table>
+      <p>Trading generates the fees that pay you. 80% of everything that arrives is forwarded into the earning engine twice an hour, at :30 and :50, and at :00 the engine buys the assets you picked and puts them inside your Flipper. The remaining 20% is kept as a reserve that funds keeper gas, the site, and development; it is taken from newly arrived fees only, never from what has already been set aside. $FLIP is never handed out: the only way it moves is when a holder burns it to activate, upgrade or fuse, so the supply only falls.</p>
+
+      <h2 id="contracts">Contracts</h2>
+      <table>
+        <tr><th>Contract</th><th>Address</th></tr>
+        <tr><td>Flipperz NFT <span style="color:var(--muted)">(ERC-721C, live since 19 Aug 2026, verified)</span></td><td><a href="https://robinhoodchain.blockscout.com/address/0x8C646c7D3f9Af3afd6cDccd3dc00A01Bf2d1298d">0x8C646c7D3f9Af3afd6cDccd3dc00A01Bf2d1298d</a></td></tr>
+        <tr><td>Earning engine <span style="color:var(--muted)">(live since 19 Aug 2026)</span></td><td><a href="https://robinhoodchain.blockscout.com/address/0x23098b7307b5b6c4b14DbA655813d245DbE4064b">0x23098b7307b5b6c4b14DbA655813d245DbE4064b</a></td></tr>
+        <tr><td>The vault <span style="color:var(--muted)">(holds your stocks)</span></td><td><a href="https://robinhoodchain.blockscout.com/address/0x8c9D1F0fbd54d7e80a6A8A896F4FEc0f2D04A4A2">0x8c9D1F0fbd54d7e80a6A8A896F4FEc0f2D04A4A2</a></td></tr>
+        <tr><td>Staking <span style="color:var(--muted)">(holds your stake, no owner, no ETH)</span></td><td><a href="https://robinhoodchain.blockscout.com/address/0xC9686F2A1B34b3550D24e14967FB86046287ccd7">0xC9686F2A1B34b3550D24e14967FB86046287ccd7</a></td></tr>
+        <tr><td>Reforge <span style="color:var(--muted)">(burn only)</span></td><td><a href="https://robinhoodchain.blockscout.com/address/0xFf83f73283Bc597f319326de19AE163C225CE5D6">0xFf83f73283Bc597f319326de19AE163C225CE5D6</a></td></tr>
+        <tr><td>$FLIP <span style="color:var(--muted)">(burn token)</span></td><td><a href="https://robinhoodchain.blockscout.com/address/0x1d5aAD3c0D6066078eA60F384a2492a550dB30b0">0x1d5aAD3c0D6066078eA60F384a2492a550dB30b0</a></td></tr>
+        <tr><td>The Gacha <span style="color:var(--muted)">(spins, mirror cards, sell-back)</span></td><td><a href="https://robinhoodchain.blockscout.com/address/0xA0646F521C6123B581bbA83fFa5024188E5B8dA4">0xA0646F521C6123B581bbA83fFa5024188E5B8dA4</a></td></tr>
+        <tr><td>Royalty splitter <span style="color:var(--muted)">(NFT sale royalties: pot share + second wallet)</span></td><td><a href="https://robinhoodchain.blockscout.com/address/0xC4668724C383858573E0C61Bc9c82AecEF04768D">0xC4668724C383858573E0C61Bc9c82AecEF04768D</a></td></tr>
+      </table>
+      <p>The vault is the one that holds your assets, so it is the one worth
+      checking. It has no owner, no pause, no upgrade and no way for anybody
+      but the holder of a token to move what that token holds.</p>
+      <p>Addresses are published here and nowhere else. The $FLIP token is added to this table the moment it launches.</p>
+      <p><b>Security:</b> we will never message you first. We will never ask you to sign anything on another site. If an address is not on this page, it is not ours. Bookmark this page.</p>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details><summary>Can the team touch my tokens?</summary><p>No. The token contract can only burn tokens you send in a transaction you sign yourself. If you stake, your $FLIP sits in the staking contract, which has no owner and can only return it to you. There is no custody anywhere. Everything is verifiable in the source on the addresses below.</p></details>
+        <details><summary>Where does my staking bonus show up?</summary><p>In your wallet at :50 each hour, as the assets your Flipperz have picked, bought and sent by the keeper. Not inside the vault. The engine contract pays by Flipper weight and reforge only; the staking bonus is taken out of each hour's fees before they reach it, using the same proportional maths as the fuse bonus.</p></details>
+        <details><summary>What do I actually earn?</summary><p>Tokenized stock from the table you chose. By default it builds up inside your Flipper and stays there until you take it out, which is free. You can switch any Flipper to pay straight to your wallet every hour instead.</p></details>
+        <details><summary>Can I lose money?</summary><p>Yes. Stock can go down, $FLIP can go down, and earnings depend entirely on trading volume. Nothing is guaranteed.</p></details>
+        <details><summary>What happens when I sell my Flipper?</summary><p>Whatever is in its vault goes with it. That is the point: the buyer is buying the NFT and the stock inside it, and they can see exactly how much that is before they buy. If you want to keep it, claim it first, which is free. Anything you already claimed is in your wallet and stays yours. The buyer gets the tier and the fuse bonus too, but it arrives asleep: they burn 25,000 $FLIP to wake it.</p></details>
+        <details><summary>Do I need to claim my earnings?</summary><p>Only when you want them out. Crediting and buying happen automatically every hour with nothing to sign, and the stock lands in your Flipper's vault. Taking it out is one press: there is no fee, you only pay the gas, which is about a cent. If you would rather skip that step, switch the Flipper to pay straight to your wallet. If a transfer ever fails, it is held against your Flipper and can be pushed through later. It is never destroyed.</p></details>
+        <details><summary>What if the keeper goes down?</summary><p>Fees keep building up and the next successful run catches up. The bot can delay rounds but it can never take funds or worsen a price, because the contract enforces the minimum price itself.</p></details>
+        <details><summary>Who runs the leverage trading?</summary><p>Lighter, a separate perps exchange. Our site is a window into it. Lighter charges zero trading fees and Flipperz adds nothing on top. Your margin and positions live in your own Lighter account, never with us.</p></details>
+        <details><summary>Can I lose money trading with leverage?</summary><p>Yes, easily, and fast. A liquidation wipes the margin you put into that position. Leverage is optional and completely separate from your hourly earnings, which keep flowing either way.</p></details>
+        <details><summary>Where do I see everything I own?</summary><p>The My Deck page. Your Flipperz with their tiers and splits, what each one is holding, your earnings and your open positions, all on one page.</p></details>
+        <details><summary>Can you take what is in the vault?</summary><p>No, and not by choice: there is no function that would let us. Only the wallet holding a token can move what that token holds, and it can only ever move to that same wallet. There is no owner, no pause, no upgrade and no recovery hatch in the vault contract. The same fact has a sharp edge worth knowing: anything sent to it by mistake is stuck for good.</p></details>
+        <details><summary>Why would I fuse?</summary><p>A bigger tier weight and a permanent bonus, held in one NFT instead of several, and a permanently smaller collection. It does not raise what other holders earn; because the bonus adds weight, their share of each round dips slightly.</p></details>
+        <details><summary>Can anyone snipe the grails?</summary><p>We will not pretend this is impossible. Because your piece is drawn as you mint, so that you see it right away, a determined bot can work out what a mint would give it and only send the ones it likes. Contracts cannot mint here, which rules out the cheap version of that trick, but it does not rule out all of it. The honest position: minting early is not an edge, timing is not an edge, but a well built bot could take more than its share of the ten grails. We chose showing you your piece instantly over locking that door. If you want the grails, mint more.</p></details>
+      </div>
+
+    </div>
+  </div>
+</main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbar">
+      <div class="fbrand">
+        <a class="fmark" href="index.html">FLIPP<b>ERZ</b></a>
+        <p class="ftag">Earning every hour on Robinhood Chain. Only ever shrinking.</p>
+      </div>
+      <nav class="fnav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="https://opensea.io/collection/flipperz" target="_blank" rel="noopener">Buy</a>
+        <a href="activate.html">Activate</a>
+        <a href="fuse.html">Fuse</a>
+        <a href="leverage.html">Leverage</a>
+        <a href="dashboard.html">My Deck</a>
+        <span class="sep"></span>
+        <a class="ext" href="https://x.com/flipperzcards">X</a>
+        <a class="ext" href="https://discord.gg/ZsMeAP9VU">DISCORD</a>
+        <a class="ext" href="https://opensea.io/collection/flipperz">OPENSEA</a>
+        <a class="ext" href="https://robinhoodchain.blockscout.com/address/0x8C646c7D3f9Af3afd6cDccd3dc00A01Bf2d1298d">CONTRACT</a>
+      </nav>
+    </div>
+    <div class="frule"></div>
+    <div class="ffine">
+      <p class="fnote">Only trust contract addresses listed on <a href="docs.html#contracts">this site</a>. We will never message you first, and we will never ask you to sign anything on another site.</p>
+      <p class="disc">
+      <b>Disclaimer.</b> Flipperz is an experimental NFT project on Robinhood Chain. Nothing on this site is financial, investment, or legal advice. $FLIP and tokenized stocks are volatile digital assets that can lose value, including to zero; tokenized stocks are not shares and confer no shareholder rights. Earnings depend entirely on trading activity and are not guaranteed, promised, or fixed. Leveraged trading carries a high risk of loss and is executed on Lighter, a third party protocol not controlled by Flipperz. Smart contracts carry risk of bugs and exploits. Interact only with the contract addresses listed on this site. Digital assets may be restricted in your jurisdiction; you are responsible for your own tax and legal obligations. Never share your seed phrase. The team will never message you first. Participate only with funds you can afford to lose.
+      </p>
+    </div>
+    <div class="copyline">© <span data-year></span> Flipperz · Not affiliated with Robinhood Markets, Inc. or any listed company. All stock names belong to their respective owners.</div>
+  </div>
+</footer>
+
+<script src="assets/contracts.js?v=140"></script>
+<script src="assets/wallet.js?v=100"></script>
+<script src="assets/app.js?v=100"></script>
+
+
+<script>
+// The vault address is read from the engine rather than typed in here, so this
+// page cannot end up naming a contract that is not the live one.
+(async function () {
+  var cell = document.querySelector('[data-vault-address]');
+  if (!cell || !window.stackersContracts) return;
+  try {
+    var v = await window.stackersContracts.vaultAddress();
+    if (!v) return;
+    // the same cleaned value in both places, so the link can never point
+    // somewhere other than the address it displays
+    var clean = v.replace(/[^0-9a-zA-Zx]/g, '');
+    cell.innerHTML = '<a href="https://robinhoodchain.blockscout.com/address/'
+      + clean + '">' + clean + '</a>';
+  } catch (e) { /* leave the placeholder rather than show something wrong */ }
+})();
+</script>
+</body>
+</html>

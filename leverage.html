@@ -1,0 +1,1353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leverage | Flipperz</title>
+<meta name="description" content="Trade tokenized stock perps at zero fees on flipperz.cards. Your Flipper earns the margin. Powered by Lighter.">
+<meta property="og:title" content="Leverage | Flipperz">
+<meta property="og:description" content="Trade tokenized stock perps at zero fees on flipperz.cards. Your Flipper earns the margin. Powered by Lighter.">
+<meta property="og:image" content="https://flipperz.cards/img/social_card.png">
+<meta property="og:url" content="https://flipperz.cards/leverage.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://flipperz.cards/img/social_card.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=82">
+<style>
+.levgrid{display:grid;grid-template-columns:1fr 400px;gap:22px;align-items:start}
+.mkts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mkt{padding:14px 16px;cursor:pointer;user-select:none;text-align:left;width:100%;box-sizing:border-box;font:inherit;color:var(--text)}
+.mkt .toprow{display:flex;align-items:center;gap:9px}
+.mkt img{width:26px;height:26px;border-radius:50%}
+.mkt .sym{font-family:var(--mono);font-weight:800;font-size:15px}
+.mkt .px{font-family:var(--mono);font-weight:800;font-size:17px;margin-top:9px}
+.mkt .chg{font-family:var(--mono);font-size:12.5px;margin-top:3px}
+.chg.up{color:var(--accent-hi)}
+.chg.down{color:var(--red)}
+.chg.flat{color:var(--muted)}
+.mkt.on{border-color:var(--accent);box-shadow:5px 5px 0 rgba(43,160,92,.3)}
+.mktgroup{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;color:var(--muted);margin:20px 0 10px}
+.tradebox{padding:22px;position:sticky;top:96px}
+.tradebox h3{font-family:var(--mono);font-size:15px}
+.sidebtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sidebtn{font-family:var(--mono);font-weight:800;font-size:14px;padding:11px 0;text-align:center;border:2px solid var(--line);background:var(--panel2);color:var(--muted);cursor:pointer}
+.sidebtn.long[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-hi)}
+.sidebtn.short[aria-pressed="true"]{border-color:var(--red);color:var(--red)}
+.field{margin-top:14px}
+.field .lbl{font-family:var(--mono);font-size:12.5px;color:var(--muted);letter-spacing:.08em;margin-bottom:6px;display:flex;justify-content:space-between}
+.field input[type=text]{width:100%;box-sizing:border-box;font-family:var(--mono);font-weight:800;font-size:16px;padding:10px 12px;border:2px solid var(--line);background:var(--panel2);color:var(--text);outline:none}
+.field input[type=text]:focus{border-color:var(--accent)}
+.levrow{display:flex;gap:8px;margin-top:8px}
+.levchip{flex:1;font-family:var(--mono);font-weight:800;font-size:13px;padding:8px 0;text-align:center;border:2px solid var(--line);background:var(--panel2);color:var(--muted);cursor:pointer}
+.levchip[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.readout{margin-top:16px;border:2px solid var(--line);background:var(--panel2);padding:14px}
+.rrow{display:flex;justify-content:space-between;font-family:var(--mono);font-size:13.5px;padding:5px 0}
+.rrow .k{color:var(--muted)}
+.rrow .v{font-weight:800}
+.rrow .v.gold{color:var(--gold)}
+.rrow .v.red{color:var(--red)}
+.zerofee{font-family:var(--mono);font-size:12.5px;color:var(--accent-hi);margin-top:10px}
+.acctstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:26px}
+.acct{padding:16px 18px}
+.acct .k{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.acct .v{font-family:var(--mono);font-weight:800;font-size:20px;margin-top:6px}
+.poswrap{overflow-x:auto}
+.postable{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13.5px}
+.postable th{text-align:left;color:var(--muted);font-weight:500;font-size:12px;letter-spacing:.08em;padding:8px 10px;border-bottom:1px solid var(--line)}
+.postable td{padding:10px;border-bottom:1px solid var(--line)}
+.emptybox{padding:26px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:13.5px}
+.bridge{padding:22px}
+.bridge .row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:13.5px;margin-top:12px}
+.pill-live{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--accent-hi);border:1px solid var(--accent);padding:2px 8px;margin-left:10px;vertical-align:middle}
+button.mkt,button.sidebtn,button.levchip{appearance:none}
+.chartwrap{margin:14px 0 4px;border:2px solid var(--line);background:var(--panel2);position:relative}
+.chartwrap svg{display:block;width:100%;height:120px}
+.chartmeta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--muted);padding:6px 8px;border-top:1px solid var(--line)}
+.chartempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media(max-width:980px){.levgrid{grid-template-columns:1fr}.tradebox{position:static}.mkts{grid-template-columns:repeat(2,1fr)}.acctstrip{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <nav class="pill">
+    <a class="logo" href="index.html">FLIPP<b>ERZ</b></a>
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="activate.html">Activate</a>
+    <a class="link" href="fuse.html">Fuse</a>
+    <a class="link" href="gacha.html">Gacha</a>
+    <a class="link active" href="leverage.html">Leverage</a>
+    <a class="link" href="dashboard.html">My Deck</a>
+    <a class="link" href="docs.html">Docs</a>
+    <button class="connect">Connect wallet</button>
+  </nav>
+</div>
+
+<main class="wrap">
+
+  <div class="pagehead">
+    <div class="kicker">ZERO FEES · LONG OR SHORT · POWERED BY LIGHTER</div>
+    <h1>Leverage</h1>
+    <p class="sub">Trade the same stocks your Flipper earns, with leverage, at zero fees. Prices below are live from Lighter, the perps exchange we plug into. Trading through this page opens with the contracts.</p>
+    <div class="chiprow">
+      <span class="chip">wallet <b data-wallet-addr>not connected</b></span>
+      <span class="chip">fees from us <b>0</b></span>
+      <span class="chip" data-round></span>
+    </div>
+  </div>
+
+  <section style="padding-top:10px">
+    <div class="acctstrip">
+      <div class="acct vox"><div class="k">MARGIN BALANCE</div><div class="v" id="acctBal">connect wallet</div></div>
+      <div class="acct vox"><div class="k">OPEN POSITIONS</div><div class="v" id="acctPos">connect wallet</div></div>
+      <div class="acct vox"><div class="k">TRADING ACCOUNT</div><div class="v" id="acctState">connect wallet</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="levgrid">
+      <div>
+        <h2 class="sec-title" style="text-transform:uppercase">The markets<span class="pill-live" id="liveTag">CONNECTING</span></h2>
+        <p class="sec-sub">Tap a market to load it into the trade box. Live last price and 24 hour move. These are perp markets that track each stock's price, not the tokenized stocks themselves.</p>
+        <div class="mktgroup">STOCK PERPS</div>
+        <div class="mkts" id="mktStocks"></div>
+        <div class="mktgroup">CRYPTO</div>
+        <div class="mkts" id="mktCrypto"></div>
+      </div>
+
+      <div class="tradebox vox">
+        <h3 id="tbTitle">NVDA</h3>
+        <div class="chartwrap">
+          <svg id="chartSvg" viewBox="0 0 320 120" preserveAspectRatio="none" role="img" aria-label="Recent price chart"></svg>
+          <div class="chartempty" id="chartEmpty" hidden>not enough trades to draw yet</div>
+          <div class="chartmeta"><span id="chartLo"></span><span id="chartSpan"></span><span id="chartHi"></span></div>
+        </div>
+        <div class="sidebtns">
+          <button type="button" class="sidebtn long" id="btnLong" aria-pressed="true">LONG</button>
+          <button type="button" class="sidebtn short" id="btnShort" aria-pressed="false">SHORT</button>
+        </div>
+        <div class="field">
+          <div class="lbl"><label for="sizeIn">SIZE IN DOLLARS</label><span id="qtyOut"></span></div>
+          <input type="text" id="sizeIn" value="100" inputmode="decimal" autocomplete="off">
+        </div>
+        <div class="field">
+          <div class="lbl"><span>LEVERAGE</span></div>
+          <div class="levrow">
+            <button type="button" class="levchip" data-lev="2" aria-pressed="false">2x</button>
+            <button type="button" class="levchip" data-lev="3" aria-pressed="true">3x</button>
+            <button type="button" class="levchip" data-lev="5" aria-pressed="false">5x</button>
+            <button type="button" class="levchip" data-lev="10" aria-pressed="false">10x</button>
+          </div>
+        </div>
+        <div class="readout">
+          <div class="rrow"><span class="k">entry, about</span><span class="v" id="roEntry"></span></div>
+          <div class="rrow"><span class="k">position</span><span class="v" id="roPos"></span></div>
+          <div class="rrow"><span class="k">margin used</span><span class="v" id="roMargin"></span></div>
+          <div class="rrow"><span class="k">liquidation</span><span class="v red" id="roLiq">shown once open</span></div>
+          <div class="rrow"><span class="k">fees from Flipperz</span><span class="v gold">0</span></div>
+        </div>
+        <button class="btn" id="tradeBtn" style="width:100%;text-align:center;margin-top:16px">Connect wallet to trade</button>
+        <p class="zerofee">Flipperz adds no fee to any trade. Perps still pay or receive funding.</p>
+        <p class="hint">Your liquidation price comes from Lighter and appears against the position under Your Positions. Leverage can lose everything you put in. Positions live on Lighter, not on Flipperz.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title" style="text-transform:uppercase">Your positions</h2>
+    <div class="vox poswrap" id="posWrap">
+      <div class="emptybox" id="posEmpty">Connect your wallet to see your Lighter positions here.</div>
+      <table class="postable" id="posTable" hidden>
+        <thead><tr><th scope="col">MARKET</th><th scope="col">SIDE</th><th scope="col">SIZE</th><th scope="col">ENTRY</th><th scope="col">MARK</th><th scope="col">LIQ</th><th scope="col">PNL</th><th scope="col"></th></tr></thead>
+        <tbody id="posBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title" style="text-transform:uppercase">Stocks into margin</h2>
+    <div class="bridge vox">
+      <div class="row">
+        <div>
+          <h3 style="font-family:var(--mono);font-size:15px">Your stock is already your margin</h3>
+          <p class="hint" style="margin-top:6px">Your Flipperz buy you real stock every hour. This turns any of it into USDG you can trade with, without leaving the page: it claims what is sitting in your Flipperz, then sells it through the very same pools it was bought in. No exchange, no bridge, no waiting on a transfer.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn" id="convBtn">Connect wallet</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:14px">
+        <span class="chip">stock in your Flipperz <b id="convVault">connect</b></span>
+        <span class="chip">stock in your wallet <b id="convWallet">connect</b></span>
+        <span class="chip">USDG in your wallet <b id="convUsdg">connect</b></span>
+        <span class="chip" id="convNote" style="border-color:transparent"></span>
+      </div>
+
+      <!-- What is about to happen, before anything is signed. A holder with a
+           few Flipperz faces a long run of wallet popups, and a run of popups
+           nobody warned you about is exactly what a drain looks like. -->
+      <p class="hint" id="convPlan" hidden style="margin-top:12px"></p>
+
+      <!-- poswrap, so four columns of numbers scroll inside the panel on a
+           phone instead of pushing out past its edge -->
+      <div id="convWrap" class="poswrap" hidden style="margin-top:14px">
+        <table class="postable" id="convTable">
+          <thead><tr><th scope="col">STOCK</th><th scope="col">IN YOUR FLIPPERZ</th><th scope="col">IN YOUR WALLET</th><th scope="col">VALUE</th></tr></thead>
+          <tbody id="convBody"></tbody>
+        </table>
+      </div>
+
+      <div class="row" style="margin-top:14px;align-items:flex-start">
+        <div>
+          <h3 style="font-family:var(--mono);font-size:15px">Skip the converting entirely</h3>
+          <p class="hint" style="margin-top:6px">Point your Flipperz at USDG and every hourly payout arrives as margin already. Nothing to claim, nothing to sell, no slippage taken out of it. Change it back whenever you like: your Flipperz keep earning either way.</p>
+        </div>
+        <button class="btn" id="autoBtn" style="background:var(--panel2);color:var(--text)">Earn in USDG</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title" style="text-transform:uppercase">The earnings bridge</h2>
+    <div class="bridge vox">
+      <div class="row">
+        <div>
+          <h3 style="font-family:var(--mono);font-size:15px">Fund your trading, right here</h3>
+          <p class="hint" style="margin-top:6px">Money in and money out, both here. Deposit USDG from your wallet to trade with, and withdraw it back to the same wallet whenever you like, as long as nothing is open. Your hourly Flipper earnings paid in USDG land in that same wallet, so earnings become margin in two taps.</p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <input type="text" id="depIn" inputmode="decimal" placeholder="USDG" autocomplete="off"
+                 style="width:110px;background:var(--panel2);border:2px solid var(--line);color:var(--text);font-family:var(--mono);font-weight:800;font-size:15px;padding:10px 12px">
+          <button class="btn" id="bridgeBtn">Connect wallet</button>
+          <button class="btn" id="wdAllBtn" style="background:var(--panel2);color:var(--text)">Withdraw</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <span class="chip">in your wallet <b id="bridgeWallet">connect</b></span>
+        <span class="chip">in trading account <b id="bridgeAcct">connect</b></span>
+        <span class="chip" id="depNote" style="border-color:transparent"></span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="notice">
+      <b>How this works.</b> Prices and positions come straight from Lighter, the perps exchange this page plugs into. Flipperz adds no fee to any trade and never holds your funds, your keys, or your positions. Every order is signed by you.
+    </div>
+    <div class="notice" style="border-left-color:var(--red)">
+      <b>The honest part.</b> Leverage can lose you everything you put in, fast. Perps are traded on Lighter, a separate protocol we do not control. Trade only what you can afford to lose.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbar">
+      <div class="fbrand">
+        <a class="fmark" href="index.html">FLIPP<b>ERZ</b></a>
+        <p class="ftag">Earning every hour on Robinhood Chain. Only ever shrinking.</p>
+      </div>
+      <nav class="fnav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="https://opensea.io/collection/flipperz" target="_blank" rel="noopener">Buy</a>
+        <a href="activate.html">Activate</a>
+        <a href="fuse.html">Fuse</a>
+        <a href="dashboard.html">My Deck</a>
+        <a href="docs.html">Docs</a>
+        <span class="sep"></span>
+        <a class="ext" href="https://x.com/flipperzcards">X</a>
+        <a class="ext" href="https://discord.gg/ZsMeAP9VU">DISCORD</a>
+        <a class="ext" href="https://opensea.io/collection/flipperz">OPENSEA</a>
+        <a class="ext" href="https://robinhoodchain.blockscout.com/address/0x8C646c7D3f9Af3afd6cDccd3dc00A01Bf2d1298d">CONTRACT</a>
+      </nav>
+    </div>
+    <div class="frule"></div>
+    <div class="ffine">
+      <p class="fnote">Only trust contract addresses listed on <a href="docs.html#contracts">this site</a>. We will never message you first, and we will never ask you to sign anything on another site.</p>
+      <p class="disc">
+      <b>Disclaimer.</b> Flipperz is an experimental NFT project on Robinhood Chain. Nothing on this site is financial, investment, or legal advice. $FLIP and tokenized stocks are volatile digital assets that can lose value, including to zero; tokenized stocks are not shares and confer no shareholder rights. Earnings depend entirely on trading activity and are not guaranteed, promised, or fixed. Leveraged trading carries a high risk of loss and is executed on Lighter, a third party protocol not controlled by Flipperz. Smart contracts carry risk of bugs and exploits. Interact only with the contract addresses listed on this site. Digital assets may be restricted in your jurisdiction; you are responsible for your own tax and legal obligations. Never share your seed phrase. The team will never message you first. Participate only with funds you can afford to lose.
+      </p>
+    </div>
+    <div class="copyline">© <span data-year></span> Flipperz · Not affiliated with Robinhood Markets, Inc., Lighter, or any listed company. All stock names belong to their respective owners.</div>
+  </div>
+</footer>
+
+<script src="assets/contracts.js?v=140"></script>
+<script src="assets/wallet.js?v=100"></script>
+<script src="assets/app.js?v=100"></script>
+
+
+<script src="assets/lighter.js?v=81"></script>
+<script>
+(function () {
+  var API = 'https://api.rh.lighter.xyz/api/v1';
+  var STOCKS = [
+    { sym: 'AAPL', name: 'Apple', logo: 'AAPL' }, { sym: 'MSFT', name: 'Microsoft', logo: 'MSFT' },
+    { sym: 'NVDA', name: 'Nvidia', logo: 'NVDA' }, { sym: 'AMZN', name: 'Amazon', logo: 'AMZN' },
+    { sym: 'GOOGL', name: 'Alphabet', logo: 'GOOGL' }, { sym: 'META', name: 'Meta', logo: 'META' },
+    { sym: 'TSLA', name: 'Tesla', logo: 'TSLA' }, { sym: 'PLTR', name: 'Palantir', logo: 'PLTR' },
+    { sym: 'AMD', name: 'AMD', logo: 'AMD' },
+    { sym: 'SPCX', name: 'SpaceX', logo: 'SPCX' }
+  ];
+  var CRYPTO = [
+    { sym: 'BTC', name: 'Bitcoin' }, { sym: 'ETH', name: 'Ethereum' }, { sym: 'SOL', name: 'Solana' }
+  ];
+  var stats = {};
+  var marketIds = {};   // symbol -> Lighter market id, filled once
+  var chartCache = {};  // symbol -> {t, pts} so tapping around stays instant
+  var selected = 'NVDA';
+  var side = 'long';
+  var lev = 3;
+  var everConnected = false;
+
+  function esc(v) {
+    return String(v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function money(v, dec) {
+    if (v === null || v === undefined || isNaN(v)) return '';
+    var d = dec === undefined ? 2 : dec;
+    var n = Number(v);
+    var out = Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+    return (n < 0 ? '-$' : '$') + out;
+  }
+
+  function sizeValue() {
+    var raw = String(document.getElementById('sizeIn').value).replace(/,/g, '').trim();
+    if (!/^\d*\.?\d*$/.test(raw)) return null; // reject anything but a plain number
+    var v = parseFloat(raw);
+    return v > 0 && isFinite(v) ? v : null;
+  }
+
+  function mktCard(m) {
+    var s = stats[m.sym];
+    var price = s ? parseFloat(s.last_trade_price) : NaN;
+    var haveTrades = isFinite(price) && price > 0;
+    var px = haveTrades ? money(price, price < 1 ? 4 : 2) : 'awaiting trades';
+    var chgTxt = 'quiet today', cls = 'flat';
+    var c = s ? parseFloat(s.daily_price_change) : NaN;
+    if (haveTrades && isFinite(c)) {
+      cls = c > 0.005 ? 'up' : c < -0.005 ? 'down' : 'flat';
+      chgTxt = (c > 0 ? '+' : '') + c.toFixed(2) + '% today';
+    }
+    var logo = m.logo
+      ? '<img src="img/logos/' + m.logo + '.png" alt="" onerror="this.hidden=true">'
+      : '';
+    return '<button type="button" class="mkt vox' + (selected === m.sym ? ' on' : '') + '" data-sym="' + m.sym + '" aria-pressed="' + (selected === m.sym) + '">' +
+      '<div class="toprow">' + logo + '<span class="sym">' + m.sym + '</span></div>' +
+      '<div class="px">' + px + '</div>' +
+      '<div class="chg ' + cls + '">' + chgTxt + '</div></button>';
+  }
+
+  function renderMkts() {
+    document.getElementById('mktStocks').innerHTML = STOCKS.map(mktCard).join('');
+    document.getElementById('mktCrypto').innerHTML = CRYPTO.map(mktCard).join('');
+  }
+
+  function renderTrade() {
+    var s = stats[selected];
+    var price = s ? parseFloat(s.last_trade_price) : NaN;
+    if (!isFinite(price) || price <= 0) price = null;
+    document.getElementById('tbTitle').textContent = selected + (side === 'long' ? ' · LONG' : ' · SHORT');
+    var size = sizeValue();
+    var pos = size ? size * lev : 0;
+    document.getElementById('roEntry').textContent = price ? money(price, price < 1 ? 4 : 2) : 'awaiting trades';
+    document.getElementById('roPos').textContent = pos ? money(pos) + ' of ' + selected : '';
+    document.getElementById('roMargin').textContent = size ? money(size) : '';
+    document.getElementById('qtyOut').textContent = price && pos ? '~' + (pos / price).toFixed(3) + ' ' + selected : '';
+    // no liquidation figure is shown until Lighter's real margin parameters are
+    // wired in: an invented number here is worse than none at all
+    // Before a position exists there is nothing to quote: the real figure
+    // depends on the fill and on Lighter's margin parameters. Say where it
+    // will appear rather than implying it is pending some future launch.
+    document.getElementById('roLiq').textContent = 'shown once open';
+  }
+
+  function loadMarketIds() {
+    return fetch(API + '/orderBookDetails').then(function (r) { return r.json(); }).then(function (d) {
+      (d.order_book_details || []).forEach(function (m) { marketIds[m.symbol] = m.market_id; });
+    });
+  }
+
+  function drawChart(sym) {
+    var svg = document.getElementById('chartSvg');
+    var empty = document.getElementById('chartEmpty');
+    var cached = chartCache[sym];
+    if (!cached || !cached.pts.length) {
+      svg.innerHTML = '';
+      empty.hidden = false;
+      document.getElementById('chartLo').textContent = '';
+      document.getElementById('chartHi').textContent = '';
+      document.getElementById('chartSpan').textContent = '';
+      return;
+    }
+    var pts = cached.pts; // [{t, p}] oldest first
+    var lo = Infinity, hi = -Infinity;
+    pts.forEach(function (q) { if (q.p < lo) lo = q.p; if (q.p > hi) hi = q.p; });
+    var pad = (hi - lo) * 0.08 || hi * 0.001 || 1;
+    lo -= pad; hi += pad;
+    var t0 = pts[0].t, t1 = pts[pts.length - 1].t, tSpan = Math.max(t1 - t0, 1);
+    var W = 320, H = 120;
+    var d = '';
+    pts.forEach(function (q, i) {
+      var x = ((q.t - t0) / tSpan) * W;
+      var y = H - ((q.p - lo) / (hi - lo)) * H;
+      d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+    });
+    var up = pts[pts.length - 1].p >= pts[0].p;
+    var col = up ? 'var(--accent)' : '#e5484d';
+    var lastY = H - ((pts[pts.length - 1].p - lo) / (hi - lo)) * H;
+    svg.innerHTML =
+      '<path d="' + d + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="' + col + '" opacity="0.08"></path>' +
+      '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="2" vector-effect="non-scaling-stroke"></path>' +
+      '<circle cx="' + W + '" cy="' + lastY.toFixed(1) + '" r="3" fill="' + col + '"></circle>';
+    empty.hidden = true;
+    var dp = pts[0].p < 1 ? 4 : 2;
+    document.getElementById('chartLo').textContent = 'low ' + money(lo + pad, dp);
+    document.getElementById('chartHi').textContent = 'high ' + money(hi - pad, dp);
+    var mins = Math.round(tSpan / 60000);
+    document.getElementById('chartSpan').textContent =
+      'last ' + (mins >= 90 ? (mins / 60).toFixed(1) + 'h' : mins + 'min') + ' of trades';
+  }
+
+  function loadChart(sym) {
+    var id = marketIds[sym];
+    var cached = chartCache[sym];
+    if (id === undefined) { drawChart(sym); return; }
+    if (cached && Date.now() - cached.at < 60000) { drawChart(sym); return; }
+    fetch(API + '/recentTrades?market_id=' + id + '&limit=100')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var pts = (d.trades || []).map(function (t) {
+          return { t: +t.timestamp, p: parseFloat(t.price) };
+        }).filter(function (q) { return isFinite(q.p) && q.p > 0; });
+        pts.sort(function (a, b) { return a.t - b.t; });
+        chartCache[sym] = { at: Date.now(), pts: pts.length >= 2 ? pts : [] };
+        if (sym === selected) drawChart(sym);
+      })
+      .catch(function () { if (sym === selected) drawChart(sym); });
+  }
+
+  function refresh() {
+    fetch(API + '/exchangeStats').then(function (r) { return r.json(); }).then(function (d) {
+      (d.order_book_stats || []).forEach(function (s) { stats[s.symbol] = s; });
+      everConnected = true;
+      document.getElementById('liveTag').textContent = 'LIVE';
+      renderMkts();
+      renderTrade();
+      loadChart(selected);
+    }).catch(function () {
+      document.getElementById('liveTag').textContent = everConnected ? 'RECONNECTING' : 'OFFLINE';
+    });
+  }
+  renderMkts(); // markets render even before the first response; cards say awaiting trades
+  renderTrade();
+  loadMarketIds().then(function () { loadChart(selected); }).catch(function () {});
+  refresh();
+  setInterval(refresh, 10000);
+
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest('.mkt');
+    if (card) {
+      selected = card.getAttribute('data-sym');
+      renderMkts();
+      renderTrade();
+      drawChart(selected); // whatever is cached shows at once
+      loadChart(selected);
+    }
+    var chip = e.target.closest('.levchip');
+    if (chip) {
+      lev = +chip.getAttribute('data-lev');
+      document.querySelectorAll('.levchip').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      renderTrade();
+    }
+  });
+  function setSide(s) {
+    side = s;
+    document.getElementById('btnLong').setAttribute('aria-pressed', s === 'long');
+    document.getElementById('btnShort').setAttribute('aria-pressed', s === 'short');
+    renderTrade();
+  }
+  document.getElementById('btnLong').addEventListener('click', function () { setSide('long'); });
+  document.getElementById('btnShort').addEventListener('click', function () { setSide('short'); });
+  document.getElementById('sizeIn').addEventListener('input', renderTrade);
+
+  // ---- account panel: live lookup of the user's Lighter account
+  var lookupSeq = 0;
+  var lastAddr = null;
+
+  function clearAccountPanel(msg) {
+    document.getElementById('acctBal').textContent = msg;
+    document.getElementById('acctPos').textContent = msg;
+    document.getElementById('acctState').textContent = msg;
+    document.getElementById('posEmpty').hidden = false;
+    document.getElementById('posTable').hidden = true;
+    document.getElementById('posBody').innerHTML = '';
+    document.getElementById('posEmpty').textContent = 'Connect your wallet to see your Lighter positions here.';
+  }
+
+  function showNoAccount() {
+    document.getElementById('acctState').textContent = 'none yet';
+    document.getElementById('acctBal').textContent = 'no deposit yet';
+    document.getElementById('acctPos').textContent = 'none';
+    document.getElementById('posEmpty').hidden = false;
+    document.getElementById('posTable').hidden = true;
+    document.getElementById('posBody').innerHTML = '';
+    document.getElementById('posEmpty').textContent = 'No Lighter trading account for this wallet yet. Your first deposit creates one. Deposits from this page open with the contracts.';
+  }
+
+  function lookupAccount(addr) {
+    var seq = ++lookupSeq;
+    document.getElementById('acctState').textContent = 'checking';
+    fetch(API + '/account?by=l1_address&value=' + encodeURIComponent(addr))
+      .then(function (r) {
+        // a wallet with no account returns 400 with code 21100; that is not an error
+        return r.json().then(function (d) { return { http: r.status, data: d }; });
+      })
+      .then(function (res) {
+        if (seq !== lookupSeq) return; // a newer lookup superseded this one
+        var d = res.data || {};
+        var subs = d.accounts || d.sub_accounts || [];
+        if (!subs.length) {
+          showNoAccount();
+          return;
+        }
+        var acct = subs[0];
+        document.getElementById('acctState').textContent = 'account #' + esc(acct.index);
+        var col = acct.collateral !== undefined ? parseFloat(acct.collateral) : NaN;
+        // collateral units are unverified until launch; only show clean numbers
+        document.getElementById('acctBal').textContent = isFinite(col) && col < 1e12 ? money(col) : 'connected';
+        var positions = (acct.positions || []).filter(function (p) {
+          var sz = parseFloat(p.position);
+          return isFinite(sz) && sz !== 0;
+        });
+        document.getElementById('acctPos').textContent = positions.length;
+        if (positions.length) {
+          document.getElementById('posEmpty').hidden = true;
+          document.getElementById('posTable').hidden = false;
+          document.getElementById('posBody').innerHTML = positions.map(function (p) {
+            // Lighter reports size as an unsigned magnitude with the
+            // direction in a separate `sign` field. Read as if it were signed,
+            // every short renders as a long, and closing then sends a
+            // reduce-only sell against a short position. That can only ever
+            // grow the position, so the exchange cancels it, and the position
+            // cannot be closed at all: which is exactly what holders hit.
+            var sign = Number(p.sign);
+            if (sign !== 1 && sign !== -1) sign = parseFloat(p.position) < 0 ? -1 : 1;
+            var sz = Math.abs(parseFloat(p.position)) * sign;
+            var pnl = parseFloat(p.unrealized_pnl);
+            var sym = p.symbol || p.market_id;
+            var mark = stats[p.symbol] ? parseFloat(stats[p.symbol].last_trade_price) : NaN;
+            var entry = parseFloat(p.avg_entry_price);
+            var liq = parseFloat(p.liquidation_price);
+            return '<tr><td>' + esc(sym) + '</td>' +
+              '<td>' + (sz > 0 ? 'LONG' : 'SHORT') + '</td>' +
+              '<td>' + esc(Math.abs(sz)) + '</td>' +
+              '<td>' + (isFinite(entry) ? money(entry) : '') + '</td>' +
+              '<td>' + (isFinite(mark) ? money(mark) : '') + '</td>' +
+              // Lighter sends the liquidation price with every position. The
+              // panel promised it "appears once trading is live" and then
+              // showed it nowhere, which on a leveraged position is the one
+              // number a trader most needs in front of them.
+              '<td style="color:var(--red)">' + (isFinite(liq) ? money(liq) : '—') + '</td>' +
+              '<td style="color:' + (isFinite(pnl) && pnl < 0 ? 'var(--red)' : 'var(--accent-hi)') + '">' + (isFinite(pnl) ? money(pnl) : '') + '</td>' +
+              '<td><button type="button" class="btn closebtn" data-close="' + esc(sym) + '" data-size="' + Math.abs(sz) + '" data-long="' + (sz > 0 ? 1 : 0) + '" style="padding:6px 14px;font-size:12px">CLOSE</button></td></tr>';
+          }).join('');
+        } else {
+          document.getElementById('posEmpty').hidden = false;
+          document.getElementById('posTable').hidden = true;
+          document.getElementById('posBody').innerHTML = '';
+          document.getElementById('posEmpty').textContent = 'No open positions on this account.';
+        }
+      })
+      .catch(function () {
+        if (seq !== lookupSeq) return;
+        // network failure is not the same as having no account; say so
+        document.getElementById('acctState').textContent = 'could not check';
+        document.getElementById('acctBal').textContent = 'could not check';
+        document.getElementById('acctPos').textContent = 'could not check';
+      });
+  }
+
+  // ------------- in-house trading: signed in the browser, sent to Lighter
+  var L = window.stackersLighter;
+  var trading = { enabled: false, busy: false, noAccount: false };
+
+  function tsay(t, bad) {
+    var el = document.getElementById('tradeNote') || (function () {
+      var n = document.createElement('p');
+      n.id = 'tradeNote';
+      n.className = 'zerofee';
+      document.getElementById('tradeBtn').insertAdjacentElement('afterend', n);
+      return n;
+    })();
+    el.textContent = t;
+    el.style.color = bad ? 'var(--red)' : '';
+  }
+
+  function paintTradeBtn() {
+    var tradeBtn = document.getElementById('tradeBtn');
+    var st = window.stackersWallet.get();
+    tradeBtn.removeAttribute('aria-disabled');
+    if (!st.addr) { tradeBtn.textContent = 'Connect wallet to trade'; return; }
+    if (trading.noAccount) { tradeBtn.textContent = 'Deposit below, then tap to retry'; return; }
+    if (trading.busy) { tradeBtn.textContent = 'Working...'; tradeBtn.setAttribute('aria-disabled', 'true'); return; }
+    if (!trading.enabled) { tradeBtn.textContent = 'Enable trading (two signatures)'; return; }
+    var size = sizeValue();
+    var mark = stats[selected] ? parseFloat(stats[selected].last_trade_price) : NaN;
+    if (!size || !isFinite(mark)) { tradeBtn.textContent = 'Set a size'; tradeBtn.setAttribute('aria-disabled', 'true'); return; }
+    tradeBtn.textContent = (side === 'long' ? 'LONG ' : 'SHORT ') + selected + ' \u00b7 $' + (size * lev).toFixed(0) + ' at ' + lev + 'x';
+  }
+
+  document.getElementById('tradeBtn').addEventListener('click', async function () {
+    var st = window.stackersWallet.get();
+    if (!st.addr) { window.stackersWallet.connect(); return; }
+    if (this.getAttribute('aria-disabled')) return;
+    trading.noAccount = false; // a deposit may have created the account since
+    trading.busy = true; paintTradeBtn();
+    try {
+      if (!trading.enabled) {
+        tsay('Signature 1 of 2: this derives your trading key. It costs nothing.');
+        var c = await L.connectTrading(st.addr);
+        if (!c.ok) { trading.noAccount = true; tsay('No trading account yet. Deposit USDG in the funding panel below first; your first deposit creates the account, then press this button again.', true); return; }
+        if (!c.registered) {
+          tsay('Signature 2 of 2: registers the key with your Lighter account.');
+          await L.registerKey();
+        }
+        trading.enabled = true;
+        tsay('Trading is on. Orders are signed in your browser and sent straight to Lighter.');
+        paintAcctBalance();
+        return;
+      }
+      var size = sizeValue();
+      var mark = parseFloat(stats[selected].last_trade_price);
+      var isAsk = side === 'short';
+      var baseSize = (size * lev) / mark;
+      var worst = isAsk ? mark * 0.98 : mark * 1.02; // 2% price cap
+      tsay('Setting ' + lev + 'x and sending the order...');
+      try { await L.setLeverage(selected, lev); } catch (e) { /* already at this leverage is fine */ }
+      await L.placeMarketOrder(selected, baseSize, isAsk, worst, false);
+
+      // Same as closing: accepted is not filled. An immediate-or-cancel order
+      // that finds no liquidity inside the price cap is simply cancelled, and
+      // announcing a position that does not exist sends someone away thinking
+      // they are in the market when they are not.
+      tsay('Order sent. Checking it filled...');
+      var opened = false;
+      for (var t = 0; t < 6 && !opened; t++) {
+        await new Promise(function (r) { setTimeout(r, 1500); });
+        try { opened = Math.abs(await L.positionSize(selected, st.addr)) > 1e-12; }
+        catch (e) { /* keep trying; a failed read proves nothing */ }
+      }
+      lookupAccount(st.addr);
+      tsay(opened
+        ? (isAsk ? 'Short' : 'Long') + ' opened on ' + selected + '. It is under Your Positions below.'
+        : 'The order did not fill, so nothing was opened and nothing was charged. '
+          + 'The market moved or the book is thin right now. Try again in a moment.',
+        !opened);
+    } catch (e) {
+      tsay(/denied|reject/i.test(String(e && e.message)) ? 'Cancelled in the wallet.' : 'Order failed: ' + (e.message || e), true);
+    } finally {
+      trading.busy = false; paintTradeBtn();
+    }
+  });
+
+  document.addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-close]');
+    if (!b) return;
+    var st = window.stackersWallet.get();
+    if (!st.addr) return;
+    if (!trading.enabled) { tsay('Press the trade button once to enable trading, then close.', true); return; }
+    var sym = b.getAttribute('data-close');
+    var sizePos = parseFloat(b.getAttribute('data-size'));
+    var isLong = b.getAttribute('data-long') === '1';
+    var mark = stats[sym] ? parseFloat(stats[sym].last_trade_price) : NaN;
+    if (!isFinite(mark)) { tsay('No live price for ' + sym + ' right now.', true); return; }
+    b.textContent = '...';
+    try {
+      await L.closePosition(sym, sizePos, isLong, mark, 2);
+
+      // An accepted order is not a filled one. These go in as market orders
+      // with immediate-or-cancel: if the book is thin, or the price has moved
+      // past the cap, the exchange cancels it and the position simply stays
+      // open. Saying 'closed' on acceptance told holders their position was
+      // gone while it was still sitting there taking risk, which is the worst
+      // thing this page could get wrong. So read the position back before
+      // claiming anything.
+      var gone = false;
+      for (var t = 0; t < 6 && !gone; t++) {
+        await new Promise(function (r) { setTimeout(r, 1500); });
+        try { gone = Math.abs(await L.positionSize(sym, st.addr)) < 1e-12; }
+        catch (e) { /* a failed read is not proof either way; keep trying */ }
+      }
+      if (!gone) {
+        b.textContent = 'CLOSE';
+        tsay('The close order did not fill, so your ' + sym + ' position is still open. '
+          + 'That usually means the market moved or the book is thin right now. '
+          + 'Press CLOSE again to retry.', true);
+        lookupAccount(st.addr);
+        return;
+      }
+      tsay(sym + ' closed. Your margin and profit are back in your trading balance, ready to withdraw or trade again.');
+      setTimeout(paintAcctBalance, 4000);
+      setTimeout(async function () {
+        lookupAccount(st.addr);
+        // the whole trade heads home: once nothing is open, one click sends
+        // the freed balance back to the trader's own wallet
+        try {
+          var bal = await L.accountBalance(window.stackersWallet.get().addr);
+          if (bal.openPositions === 0 && bal.available > 1) offerWithdraw(bal.available);
+        } catch (e) {}
+      }, 3500);
+    } catch (err) {
+      b.textContent = 'CLOSE';
+      tsay('Close failed: ' + (err.message || err), true);
+    }
+  });
+
+  /// Locks the panel into a truthful "in transit" state. Lighter settles
+  /// withdrawals in batches, so the wallet fills a few minutes later; the
+  /// button must never re-arm and invite a second send.
+  function wdKey(addr) { return 'stk_wd_' + String(addr).toLowerCase(); }
+
+  function savePending(addr, rec) {
+    try { localStorage.setItem(wdKey(addr), JSON.stringify(rec)); } catch (e) {}
+  }
+  function loadPending(addr) {
+    try { return JSON.parse(localStorage.getItem(wdKey(addr)) || 'null'); } catch (e) { return null; }
+  }
+  function clearPending(addr) {
+    try { localStorage.removeItem(wdKey(addr)); } catch (e) {}
+  }
+
+  /// Restore an in-flight withdrawal on page load, so closing the tab, or
+  /// coming back tomorrow on another device, never loses the trail.
+  async function restorePending(addr) {
+    var rec = loadPending(addr);
+    if (!rec) return;
+    var host = document.getElementById('posWrap') || document.body;
+    var old = document.getElementById('wdRow');
+    if (old) old.remove();
+    var row = document.createElement('div');
+     row.id = 'wdRow';
+    host.appendChild(row);
+    renderPending(row, rec);
+    watchArrival(addr, rec.amount, rec);
+  }
+
+  var secureMins = 55; // replaced by the exchange's own figure below
+  if (window.stackersLighter && window.stackersLighter.withdrawalDelaySeconds) {
+    window.stackersLighter.withdrawalDelaySeconds().then(function (sec) {
+      if (sec) secureMins = Math.round(sec / 60);
+    }).catch(function () {});
+  }
+
+  function renderPending(row, rec) {
+    var mins = Math.max(0, Math.round((Date.now() - rec.at) / 60000));
+    var slow = mins >= 240;  // secure withdrawals take hours by design
+    // the panel it sits in has no padding of its own, so give the row its own
+    // breathing room and let the paragraph wrap inside the box
+    row.style.cssText = 'margin:14px;padding:16px;border:2px solid var(--line);background:var(--panel2)';
+    // the portfolio page holds the Withdrawals tab; the tab itself has no url
+    var lighterUrl = 'https://robinhoodchain.lighter.xyz/portfolio';
+    row.innerHTML =
+      '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">' +
+      '<span class="chip" style="border-color:var(--accent)">withdrawal in flight <b>$' + rec.amount.toFixed(2) + '</b></span>' +
+      '<span class="chip"' + (rec.fastError ? ' title="fast route unavailable: ' + esc(rec.fastError) + '"' : '') + '>' +
+      (rec.fast ? 'fast \u00b7 bridge' : 'secure \u00b7 ~' + secureMins + ' min') + '</span>' +
+      '<span class="chip">sent <b>' + (mins < 1 ? 'just now' : mins + ' min ago') + '</b></span>' +
+      (rec.hash
+        ? '<a class="chip" href="' + lighterUrl + '" target="_blank" rel="noopener" ' +
+          'title="Opens your Lighter portfolio. Pick the Withdrawals tab to see this one listed." ' +
+          'style="text-decoration:none">receipt <b style="font-size:11px">' + esc(String(rec.hash).slice(0, 10)) + '\u2026</b></a>'
+        : '') +
+      '</div>' +
+      '<p class="hint" style="margin:10px 0 0;max-width:70ch;line-height:1.55" id="wdNote">' +
+      (rec.fast
+        ? 'Fast withdrawal: the bridge is sending your USDG now, so this usually lands in under a minute.'
+        : (slow
+          ? 'Still running. This went the secure route, which waits for the exchange to finalise its proofs and takes about ' + secureMins + ' minutes, so a wait here is normal. Your funds have left the exchange; you can confirm it yourself in your <a href="https://robinhoodchain.lighter.xyz/portfolio" target="_blank" rel="noopener">Lighter portfolio</a>, under the Withdrawals tab. This page keeps watching even if you close it.'
+          : 'On its way by the secure route, which waits for the exchange to finalise its proofs: expect about ' + secureMins + ' minutes. This page keeps watching even if you close the tab, and the transaction link appears the moment it lands.')) +
+      '</p>' +
+      (rec.fastError
+        ? '<p class="hint" style="margin:6px 0 0;max-width:70ch;color:var(--red);user-select:all;word-break:break-word">' +
+          'Instant route unavailable: ' + esc(rec.fastError) + '</p>'
+        : '') +
+      '<p class="hint" style="margin:6px 0 0;max-width:70ch" id="wdStatus"></p>' +
+      '<p class="hint" style="margin:6px 0 0;max-width:70ch" id="wdLink"></p>';
+  }
+
+  function withdrawSent(amountUsd, exchangeHash, res) {
+    var row = document.getElementById('wdRow');
+    if (!row) return;
+    var st0 = window.stackersWallet.get();
+    var rec = { amount: amountUsd, hash: exchangeHash || null, at: Date.now(), fromBlock: 0,
+                fast: !!(res && res.fast), fee: (res && res.fee) || 0,
+                fastError: (res && res.fastError) || null };
+    if (rec.fastError) console.info('[stackers] fast withdrawal unavailable:', rec.fastError);
+    L.blockNumber().then(function (bn) {
+      rec.fromBlock = Math.max(0, bn - 50);
+      if (st0.addr) savePending(st0.addr, rec);
+    }).catch(function () { if (st0.addr) savePending(st0.addr, rec); });
+    renderPending(row, rec);
+    var st = window.stackersWallet.get();
+    if (st.addr) watchArrival(st.addr, amountUsd, rec);
+  }
+
+  /// Watch the wallet until the USDG actually shows up, then say so.
+  async function watchArrival(addr, amountUsd, rec) {
+    var before = null, fromBlock = 0;
+    try {
+      before = await L.walletUsdg(addr);
+      fromBlock = (rec && rec.fromBlock) || Math.max(0, (await L.blockNumber()) - 50);
+      // a restored record was written before the money moved, so the wallet
+      // reading now is still the "before" figure
+      if (rec && rec.fromBlock) before = before;
+    } catch (e) { return; }
+    var tries = 0;
+    var timer = setInterval(async function () {
+      tries++;
+      // keep the elapsed time honest while waiting
+      var rowEl = document.getElementById('wdRow');
+      if (rec && rowEl && tries % 8 === 0) renderPending(rowEl, rec);
+      // ask the exchange directly what it thinks of this withdrawal, and say
+      // so out loud. Better than guessing from a wallet balance.
+      if (trading.enabled && tries % 4 === 0) {
+        try {
+          var ws = await L.withdrawals('pending');
+          var st2 = document.getElementById('wdStatus');
+          if (st2) {
+            st2.textContent = ws.length
+              ? 'Exchange status: pending (' + ws.length + ' in the queue).'
+              : 'Exchange status: no longer pending, settling on chain now.';
+          }
+        } catch (e) {}
+      }
+      try {
+        var now = await L.walletUsdg(addr);
+        if (now > before + amountUsd * 0.5) {
+          clearInterval(timer);
+          clearPending(addr);
+          var n = document.getElementById('wdNote');
+          if (n) {
+            n.textContent = 'Landed. ' + now.toFixed(2) + ' USDG is in your wallet.';
+            n.style.color = 'var(--accent-hi)';
+          }
+          // the receipt: the real transaction that delivered it
+          var tx = await L.findArrivalTx(addr, fromBlock);
+          var lk = document.getElementById('wdLink');
+          if (tx && lk) {
+            lk.innerHTML = 'Transaction: <a href="' + tx.url + '" target="_blank" rel="noopener">' +
+              esc(tx.hash.slice(0, 18)) + '…</a> · ' + tx.amount.toFixed(2) + ' USDG';
+          }
+          paintWalletUsdg(addr);
+        }
+      } catch (e) {}
+      // never give up quietly: the record survives and reloads pick it back up
+      if (tries > 480) clearInterval(timer);
+    }, 15000);
+  }
+
+  function offerWithdraw(amountUsd) {
+    var host = document.getElementById('posWrap') || document.body;
+    var old = document.getElementById('wdRow');
+    if (old) old.remove();
+    // an earlier withdrawal is still in flight for this wallet
+    var st9 = window.stackersWallet.get();
+    if (st9.addr && loadPending(st9.addr)) { restorePending(st9.addr); return; }
+    var row = document.createElement('div');
+    row.id = 'wdRow';
+    row.style.cssText = 'display:flex;gap:14px;align-items:center;margin-top:14px';
+    row.innerHTML = '<button class="btn" id="wdBtn">Send $' + amountUsd.toFixed(2) + ' back to my wallet</button>' +
+      '<span class="hint" style="margin:0" id="wdNote">Everything is closed. This sends your full balance back to your own wallet as USDG on Robinhood Chain. This is a secure withdrawal: it waits for the exchange to finalise its proofs, which takes a few hours. Nothing to do while it runs, and this page tracks it even if you close the tab.</span>';
+    host.appendChild(row);
+    document.getElementById('wdBtn').addEventListener('click', async function () {
+      this.setAttribute('aria-disabled', 'true');
+      this.textContent = 'Sending...';
+      try {
+        var wd = await L.withdrawHome(amountUsd);
+        withdrawSent(amountUsd, wd && wd.hash, wd);
+      } catch (e) {
+        // a zero balance means an earlier click already sent it: that is not
+        // a failure, and re-offering the button would invite a double send
+        try {
+          var bal = await L.accountBalance(window.stackersWallet.get().addr);
+          if (bal.available < 0.01) { withdrawSent(amountUsd, null); return; }
+        } catch (e2) {}
+        this.removeAttribute('aria-disabled');
+        this.textContent = 'Send $' + amountUsd.toFixed(2) + ' back to my wallet';
+        tsay('Withdrawal failed: ' + (e.message || e), true);
+      }
+    });
+  }
+
+  ['sizeIn'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', paintTradeBtn);
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.levchip') || e.target.closest('.mkt') || e.target.closest('.sidebtn')) {
+      setTimeout(paintTradeBtn, 0);
+    }
+  });
+
+  document.getElementById('bridgeBtn').addEventListener('click', async function () {
+    var st = window.stackersWallet.get();
+    if (!st.addr) { window.stackersWallet.connect(); return; }
+    var amt = parseFloat(document.getElementById('depIn').value);
+    var noteEl = document.getElementById('depNote');
+    if (!isFinite(amt) || amt <= 0) { noteEl.textContent = 'enter an amount'; return; }
+    this.setAttribute('aria-disabled', 'true');
+    var btn = this;
+    try {
+      var res = await L.depositUsdg(st.addr, amt);
+      if (res === 'approved') {
+        noteEl.textContent = 'approved — press Deposit again to send it';
+        btn.textContent = 'Deposit ' + amt + ' USDG';
+      } else {
+        noteEl.innerHTML = 'deposit sent · <a href="' + L.explorer + '/tx/' + esc(res.hash || '') +
+          '" target="_blank" rel="noopener">view transaction</a>';
+        setTimeout(function () { lookupAccount(st.addr); }, 20000);
+      }
+    } catch (e) {
+      noteEl.textContent = /denied|reject/i.test(String(e && e.message)) ? 'cancelled in the wallet' : ('failed: ' + (e.message || e).slice(0, 80));
+    }
+    btn.removeAttribute('aria-disabled');
+  });
+
+  /// Withdrawing is always available while there is a balance, whether or not
+  /// anything was just closed.
+  async function paintAcctBalance() {
+    var el = document.getElementById('bridgeAcct');
+    var btn = document.getElementById('wdAllBtn');
+    if (!el) return;
+    var st = window.stackersWallet.get();
+    try {
+      var bal = await L.accountBalance(st.addr);
+      el.textContent = bal.available.toFixed(2) + ' USDG';
+      if (bal.available >= 1 && bal.openPositions === 0) {
+        btn.removeAttribute('aria-disabled');
+        btn.textContent = 'Withdraw ' + bal.available.toFixed(2);
+        // promise the right thing up front: the exchange says whether this
+        // wallet's next withdrawal gets fronted by the bridge
+        L.nextIsFast(st.addr).then(function (fast) {
+          btn.title = fast
+            ? 'Instant: the bridge fronts this, usually under a minute.'
+            : 'Secure route right now, which takes about an hour.';
+        }).catch(function () {});
+      } else {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.textContent = bal.openPositions ? 'Close positions first' : 'Nothing to withdraw';
+      }
+    } catch (e) {
+      el.textContent = st.addr ? 'no account yet' : 'connect';
+      btn.setAttribute('aria-disabled', 'true');
+      btn.textContent = 'Withdraw';
+    }
+  }
+
+  document.getElementById('wdAllBtn').addEventListener('click', async function () {
+    var st = window.stackersWallet.get();
+    if (!st.addr) { window.stackersWallet.connect(); return; }
+    if (this.getAttribute('aria-disabled')) return;
+    var noteEl = document.getElementById('depNote');
+    if (!trading.enabled) {
+      // withdrawing needs the trading key, so unlock it here rather than
+      // sending the trader off to press a different button first
+      noteEl.textContent = 'unlocking your trading key, two signatures...';
+      try {
+        var c = await L.connectTrading(st.addr);
+        if (!c.ok) { noteEl.textContent = 'no trading account for this wallet'; return; }
+        if (!c.registered) await L.registerKey();
+        trading.enabled = true;
+        noteEl.textContent = '';
+        paintTradeBtn();
+      } catch (e) {
+        noteEl.textContent = /denied|reject/i.test(String(e && e.message)) ? 'cancelled in the wallet' : ('could not unlock: ' + (e.message || e));
+        return;
+      }
+    }
+    var bal;
+    try { bal = await L.accountBalance(st.addr); } catch (e) { return; }
+    var typed = parseFloat(document.getElementById('depIn').value);
+    var amt = (isFinite(typed) && typed > 0) ? Math.min(typed, bal.available) : bal.available;
+    if (bal.openPositions > 0) {
+      document.getElementById('depNote').textContent = 'close your open positions first';
+      return;
+    }
+    if (amt < 1) {
+      document.getElementById('depNote').textContent = 'the minimum withdrawal is 1 USDG';
+      return;
+    }
+    this.setAttribute('aria-disabled', 'true');
+    this.textContent = 'Sending...';
+    // reuse the same tracked flow the close path uses
+    var host = document.getElementById('posWrap') || document.body;
+    var old = document.getElementById('wdRow');
+    if (old) old.remove();
+    var row = document.createElement('div');
+    row.id = 'wdRow';
+    host.appendChild(row);
+    try {
+      var wd = await L.withdrawHome(amt);
+      withdrawSent(amt, wd && wd.hash, wd);
+      document.getElementById('depNote').textContent = '';
+    } catch (e) {
+      row.remove();
+      document.getElementById('depNote').textContent =
+        /denied|reject/i.test(String(e && e.message)) ? 'cancelled in the wallet' : ('withdrawal failed: ' + (e.message || e));
+    }
+    paintAcctBalance();
+  });
+
+  setInterval(function () {
+    var st = window.stackersWallet.get();
+    if (st.addr) paintAcctBalance();
+  }, 20000);
+
+  async function paintWalletUsdg(addr) {
+    try {
+      var v = await L.walletUsdg(addr);
+      document.getElementById('bridgeWallet').textContent = v.toFixed(2) + ' USDG';
+    } catch (e) { document.getElementById('bridgeWallet').textContent = '?'; }
+  }
+
+  // ---------------------------------------------------------- into margin
+  //
+  // Earned stock lives in two places: inside the Flipper that earned it, and
+  // in the wallet once it has been claimed. Both are shown together, because
+  // to a holder it is simply their stock, and the difference only decides how
+  // many transactions the conversion takes.
+
+  var C = window.stackersContracts;
+  var conv = { rows: [], vaultIds: [], busy: false, seq: 0 };
+  // 2%. Measured against the live pools rather than picked: the engine's TWAP
+  // lags spot by up to about 1.1% on the volatile names, AMD and PLTR worst,
+  // and the sale's own price impact comes on top of that. 1% clears a flat
+  // market and starts rejecting good sales in a falling one, which is exactly
+  // when people convert to margin. Every point above what is needed is a point
+  // a sandwich can take, so this is as tight as the price source allows.
+  var SLIP_BPS = 200;
+
+  function convSay(t, bad) {
+    var n = document.getElementById('convNote');
+    n.textContent = t || '';
+    n.style.borderColor = t ? (bad ? 'var(--red)' : 'var(--accent)') : 'transparent';
+  }
+
+  /// A share count, which is not money and must not carry a currency symbol.
+  function qty(v) {
+    return Number(v).toLocaleString(undefined, { maximumFractionDigits: 4 });
+  }
+
+  function paintConvert() {
+    var body = document.getElementById('convBody');
+    var wrap = document.getElementById('convWrap');
+    var rows = conv.rows.filter(function (r) { return r.vault > 0 || r.wallet > 0; });
+    if (!rows.length) { wrap.hidden = true; body.innerHTML = ''; return; }
+    wrap.hidden = false;
+    body.innerHTML = rows.map(function (r) {
+      return '<tr><td><b>' + esc(r.symbol) + '</b></td>'
+        + '<td>' + (r.vault ? qty(r.vault) : '—') + '</td>'
+        + '<td>' + (r.wallet ? qty(r.wallet) : '—') + '</td>'
+        + '<td>' + (r.usd === null ? '' : money(r.usd, 2)) + '</td></tr>';
+    }).join('');
+  }
+
+  async function loadConvert(addr) {
+    var mine = ++conv.seq;
+    document.getElementById('convVault').textContent = 'reading…';
+    document.getElementById('convWallet').textContent = 'reading…';
+    try {
+      var px = await C.assetUsdPrices();
+      var usdIdx = C.usdIndex();
+      var byIdx = {};
+      var add = function (idx, symbol, amount, where) {
+        if (idx === usdIdx) return;      // USDG is margin already
+        var r = byIdx[idx] || (byIdx[idx] = { idx: idx, symbol: symbol, vault: 0, wallet: 0, usd: 0 });
+        r[where] += amount;
+        r.usd = px && px[idx] ? (r.vault + r.wallet) * px[idx] : null;
+      };
+
+      // what is still inside the Flipperz
+      var ids = [];
+      try { ids = await C.tokensOf(addr); } catch (e) { ids = []; }
+      var vaultIds = [];
+      for (var i = 0; i < ids.length; i++) {
+        if (conv.seq !== mine) return;   // wallet changed under us
+        var held = await C.vaultHoldings(ids[i]);
+        var any = false;
+        for (var j = 0; j < held.length; j++) {
+          var amt = Number(held[j].amount) / Math.pow(10, held[j].decimals);
+          if (amt <= 0) continue;
+          any = true;
+          add(held[j].idx, held[j].symbol, amt, 'vault');
+        }
+        if (any) vaultIds.push(ids[i]);
+      }
+
+      // and what has already been claimed out to the wallet
+      var wal = await C.walletAssets(addr);
+      if (conv.seq !== mine) return;
+      if (wal === null) {
+        // A throttled read is not an empty wallet, and saying 'nothing to
+        // convert' to someone holding stock is worse than saying nothing.
+        document.getElementById('convWallet').textContent = 'chain busy';
+        convSay('The chain is busy. Reopen this in a moment to see your stock.', true);
+        return;
+      }
+      wal.forEach(function (w) { add(w.idx, w.symbol, w.amount, 'wallet'); });
+
+      conv.vaultIds = vaultIds;
+      conv.rows = Object.keys(byIdx).map(function (k) { return byIdx[k]; })
+        .sort(function (a, b) { return (b.usd || 0) - (a.usd || 0); });
+
+      var vUsd = 0, wUsd = 0;
+      conv.rows.forEach(function (r) {
+        if (!px || !px[r.idx]) return;
+        vUsd += r.vault * px[r.idx];
+        wUsd += r.wallet * px[r.idx];
+      });
+      document.getElementById('convVault').textContent = money(vUsd, 2);
+      document.getElementById('convWallet').textContent = money(wUsd, 2);
+      paintConvUsdg(addr);
+      paintConvert();
+      paintConvBtn();
+    } catch (e) {
+      if (conv.seq !== mine) return;
+      document.getElementById('convVault').textContent = '?';
+      document.getElementById('convWallet').textContent = '?';
+      convSay('Could not read your stock: ' + (e.message || e), true);
+    }
+  }
+
+  async function paintConvUsdg(addr) {
+    var el = document.getElementById('convUsdg');
+    try {
+      var v = await L.walletUsdg(addr);
+      el.textContent = v.toFixed(2) + ' USDG';
+    } catch (e) { el.textContent = '?'; }
+  }
+
+  function paintConvBtn() {
+    var b = document.getElementById('convBtn');
+    var plan = document.getElementById('convPlan');
+    var st = window.stackersWallet.get();
+    if (!st.addr) { b.textContent = 'Connect wallet'; plan.hidden = true; return; }
+    if (conv.busy) return;
+    var live = conv.rows.filter(function (r) { return r.vault > 0 || r.wallet > 0; });
+    var total = live.reduce(function (s, r) { return s + r.vault + r.wallet; }, 0);
+    if (total <= 0) {
+      b.textContent = 'Nothing to convert yet';
+      plan.hidden = true;
+      return;
+    }
+
+    // Signatures, counted rather than guessed at: one claim per Flipper
+    // holding anything, then an approval and a sale for each stock. The
+    // approvals are an upper bound, since one already given is not asked for
+    // again. Better to promise more popups than appear.
+    var claims = conv.vaultIds.length;
+    var sales = live.length;
+    var steps = claims + sales * 2;
+    var usd = live.reduce(function (s, r) { return s + (r.usd || 0); }, 0);
+
+    b.textContent = 'Convert it all to USDG';
+    plan.hidden = false;
+    plan.innerHTML =
+      'This will ask your wallet to sign up to <b>' + steps + '</b> times: '
+      + (claims ? claims + (claims === 1 ? ' claim' : ' claims') + ', ' : '')
+      + sales + (sales === 1 ? ' approval and 1 sale' : ' approvals and ' + sales + ' sales')
+      + '. You should end up with roughly <b>' + money(usd, 2) + ' USDG</b>, and nothing '
+      + 'will sell for more than ' + (SLIP_BPS / 100) + '% below the price shown above. '
+      + 'You can stop at any point; whatever has already converted stays converted.';
+  }
+
+  document.getElementById('convBtn').addEventListener('click', async function () {
+    var st = window.stackersWallet.get();
+    if (!st.addr) { window.stackersWallet.connect(); return; }
+    if (conv.busy) return;
+    var rows = conv.rows.filter(function (r) { return r.vault > 0 || r.wallet > 0; });
+    if (!rows.length) { convSay('There is no stock to convert yet.'); return; }
+
+    var btn = this;
+
+    // Gas first. Running out halfway through leaves a holder having signed
+    // several transactions, with their stock claimed out of the vault and only
+    // some of it sold: the worst place to stop.
+    try {
+      var gas = await C.ethBalance(st.addr);
+      if (gas !== null && gas < 300000000000000n) {   // 0.0003 ETH
+        convSay('Not enough ETH in this wallet to pay for the transactions. '
+          + 'Top it up a little and try again.', true);
+        return;
+      }
+    } catch (e) { /* if the balance cannot be read, let the attempt proceed */ }
+
+    conv.busy = true;
+    btn.setAttribute('aria-disabled', 'true');
+    document.getElementById('convPlan').hidden = true;
+    try {
+      // 1. bring everything out of the Flipperz first, so the swaps below see
+      //    the full balance and a holder signs one claim per Flipper instead
+      //    of one per stock
+      for (var i = 0; i < conv.vaultIds.length; i++) {
+        btn.textContent = 'Claiming ' + (i + 1) + ' of ' + conv.vaultIds.length + '…';
+        convSay('Claiming Flipper #' + conv.vaultIds[i] + ' into your wallet.');
+        // one claim per vault that actually holds something for this Flipper: the
+        // live vault, and the previous engines' vaults (an empty vault reverts)
+        var vid = conv.vaultIds[i];
+        var liveHeld = [];
+        try { var lv = await C.vaultAddress(); liveHeld = lv ? await C.ledgerOf(lv, vid) : []; } catch (e0) { liveHeld = []; }
+        if (liveHeld.length) {
+          var ch = await C.claimVault(vid, st.addr);
+          await C.waitForTx(ch);
+        }
+        var old = await C.legacyVaultHoldings(vid, st.addr);
+        if (old && old.length) {
+          var ch2 = await C.claimVaultLegacy(vid, st.addr);
+          await C.waitForTx(ch2);
+        }
+      }
+
+      // 2. re-read from the chain rather than trusting the totals on screen:
+      //    a claim may have landed a different amount than was pending when
+      //    the page last looked, and the swap has to send what is actually there
+      var wal = await C.walletAssets(st.addr);
+      if (wal === null) throw new Error('could not read your balances after claiming');
+      var px = await C.assetUsdPrices();
+      var meta = await C.assetMetaAll();
+      var usdIdx = C.usdIndex();
+      var usdDec = meta[usdIdx] ? meta[usdIdx].decimals : 6;
+      var sellable = wal.filter(function (w) { return w.idx !== usdIdx && w.raw > 0n; });
+      if (!sellable.length) { convSay('Everything is already USDG and in your wallet.'); return; }
+
+      var done = 0;
+      for (var k = 0; k < sellable.length; k++) {
+        var w = sellable[k];
+        btn.textContent = 'Selling ' + w.symbol + ' (' + (k + 1) + '/' + sellable.length + ')…';
+
+        // The floor. A swap sent with no minimum is one that can be taken for
+        // everything it is worth by whoever sees it first, so the price the
+        // page quoted is the price this holds the router to, less the slippage
+        // allowance. Failing here is far better than filling at any price.
+        if (!px || !px[w.idx]) {
+          convSay('No price for ' + w.symbol + ' right now, so it was left alone.', true);
+          continue;
+        }
+        var expect = w.amount * px[w.idx];
+        var minOut = BigInt(Math.floor(expect * (10000 - SLIP_BPS) / 10000
+          * Math.pow(10, usdDec)));
+        if (minOut <= 0n) continue;
+
+        var have = await C.assetAllowance(w.idx, st.addr);
+        if (have < w.raw) {
+          convSay('Allow the router to sell your ' + w.symbol + '.');
+          var ah = await C.approveAsset(w.idx, st.addr, w.raw);
+          await C.waitForTx(ah);
+        }
+        convSay('Selling ' + w.symbol + ' into USDG.');
+        var sh = await C.swapToUsdg(w.idx, w.raw, minOut, st.addr);
+        var rec = await C.waitForTx(sh);
+        if (rec && rec.status === '0x0') {
+          throw new Error(w.symbol + ' would not sell within ' + (SLIP_BPS / 100)
+            + '% of its quoted price. The pool may be thin right now; try again shortly.');
+        }
+        done++;
+      }
+      convSay(done + (done === 1 ? ' holding is' : ' holdings are')
+        + ' now USDG in your wallet. Deposit it below to trade with it.');
+      paintWalletUsdg(st.addr);
+      paintConvUsdg(st.addr);
+    } catch (e) {
+      convSay(e.message || String(e), true);
+    } finally {
+      conv.busy = false;
+      btn.removeAttribute('aria-disabled');
+      paintConvBtn();
+      loadConvert(st.addr);
+    }
+  });
+
+  // Point every Flipper at USDG, so future earnings need no converting at all.
+  document.getElementById('autoBtn').addEventListener('click', async function () {
+    var st = window.stackersWallet.get();
+    if (!st.addr) { window.stackersWallet.connect(); return; }
+    var btn = this;
+    if (btn.getAttribute('aria-disabled')) return;
+    btn.setAttribute('aria-disabled', 'true');
+    try {
+      var ids = await C.tokensOf(st.addr);
+      if (!ids.length) { convSay('No Flipperz in this wallet.', true); return; }
+      var usdIdx = C.usdIndex();
+      for (var i = 0; i < ids.length; i++) {
+        btn.textContent = 'Switching ' + (i + 1) + ' of ' + ids.length + '…';
+        var h = await C.setSplit(ids[i], [usdIdx], [10000], st.addr);
+        await C.waitForTx(h);
+      }
+      convSay('Done. All ' + ids.length + (ids.length === 1 ? ' Flipper' : ' Flipperz')
+        + ' now earn USDG, paid every hour, ready to trade with.');
+    } catch (e) {
+      convSay(e.message || String(e), true);
+    } finally {
+      btn.removeAttribute('aria-disabled');
+      btn.textContent = 'Earn in USDG';
+    }
+  });
+
+  function paintWallet(state) {
+    var tradeBtn = document.getElementById('tradeBtn');
+    var bridgeBtn = document.getElementById('bridgeBtn');
+    if (state && state.addr) {
+      paintTradeBtn();
+      bridgeBtn.textContent = 'Deposit';
+      bridgeBtn.removeAttribute('aria-disabled');
+      paintWalletUsdg(state.addr);
+      paintAcctBalance();
+      if (state.addr !== lastAddr) {
+        lastAddr = state.addr;
+        trading.enabled = false;
+        trading.noAccount = false;
+        lookupAccount(state.addr);
+        restorePending(state.addr);
+        loadConvert(state.addr);
+      }
+      paintConvBtn();
+    } else {
+      lastAddr = null;
+      conv.seq++;              // drop any in-flight read for the old wallet
+      conv.rows = []; conv.vaultIds = [];
+      document.getElementById('convWrap').hidden = true;
+      document.getElementById('convVault').textContent = 'connect';
+      document.getElementById('convWallet').textContent = 'connect';
+      document.getElementById('convUsdg').textContent = 'connect';
+      document.getElementById('convBtn').textContent = 'Connect wallet';
+      convSay('');
+      lookupSeq++; // cancel any in-flight lookup
+      tradeBtn.textContent = 'Connect wallet to trade';
+      tradeBtn.removeAttribute('aria-disabled');
+      bridgeBtn.textContent = 'Connect wallet';
+      bridgeBtn.removeAttribute('aria-disabled');
+      clearAccountPanel('connect wallet');
+    }
+  }
+  document.addEventListener('wallet', function (e) { paintWallet(e.detail); });
+  [document.getElementById('tradeBtn'), document.getElementById('bridgeBtn'),
+   document.getElementById('convBtn'), document.getElementById('autoBtn')].forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (window.stackersWallet && !window.stackersWallet.get().addr) window.stackersWallet.connect();
+    });
+  });
+  paintWallet(window.stackersWallet && window.stackersWallet.get());
+})();
+</script>
+</body>
+</html>
